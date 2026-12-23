@@ -293,7 +293,7 @@ Promise.all([
   if (e.target.closest?.('.media, .lightbox, img, video')) e.preventDefault();
 }));
 
-// Custom cursor (mouse/trackpad only): an orange dot that grows into "View" over a project.
+// Custom cursor (mouse/trackpad only): a black dot that grows into "View" over a project.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
