@@ -75,7 +75,7 @@
       "slug": "banco-da-amazonia",
       "visivel": true,
       "capa": "",
-      "capa_case": "",
+      "capa_case": "https://player.vimeo.com/video/1099990900",
       "cor": "#8b935c",
       "cliente": "FutureBrand SP",
       "descricao": "With over 80 years of experience, Banco da Amazônia has always played a fundamental role in shaping the territory it carries in its name. Present throughout the entire Legal Amazon region, the institution plays a strategic role in the region’s economic, social, and environmental development. Despite its relevance, the brand no longer reflected the future-oriented vision that had come to guide the Bank’s journey. It was time to renew not only its positioning, but also its expression, organizational culture, narrative, and relationship with the territory.",
@@ -84,10 +84,41 @@
       "equipe": "Strategic Direction – Brand, Culture, ESG, and Business: Felipe Luz, Isabel Sobral, Karen Fontana, Rodrigo Valdevite\nStrategy – Brand, Culture, ESG, and Business: Camila Costa, Gabriel Daher, Marina Bruzadin, Mariana Batista, Olivia Moraes, Raquel Botacci, Sofia Barbará, Tatiana Garcia\nBusiness Account: Beatriz Serra, Marina Ribeiro, Vinicius Abreu\nResearch, Data & Insights: Estela Brunhara, Gabriel Azevedo, Isabel Mossato, Jamille Machado, Leonardo Fioretti, Sofia Azevedo\nDesign: Alexandre Ruzzuti, Amanda Emilia, Amanda Oliveira, Camila Izumi, Giulia Paladino, Giulia Ferreira, Giovanna Moretti, Gustavo Pavani, Victor Silva\nType Design (Logotype): Estúdio Fabio Haag\n3D: Vitor Oliani\nDigital UX: Isabela Leandro, Rodrigo Alarcon\nCopywriting: Andressa Trindade, Fernanda Damas, Gabriel Cipriani, Thayná Alves, Elianai Oliveira\nMotion: Francisco Fernandes, César Quirino, Higor Santos, Rebeca Prado, Douglas Khozam\nProduction: Everton Silva\nCustomer Experience (CX): Felipe Montagnoli, Fernanda Lins, Monica Kato",
       "midia": [
         {
-          "url": "",
+          "url": "https://player.vimeo.com/video/1100418547",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099799357",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099784424",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-5.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099814384",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1100418667",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": "",
+          "som": true
         }
       ],
       "link_projeto": "",
