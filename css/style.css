@@ -20,9 +20,8 @@ main:focus{outline:0}
 .compact .nav{transform:translateX(calc(var(--shift,-7px) + var(--pad)))}
 .bio,.email{transition:opacity .3s,visibility .3s}
 .compact .bio,.compact .email{opacity:0;visibility:hidden}
-/* Home, scrolled: name leaves and the menu becomes a tab flush with the screen edge */
+/* Home, scrolled: the menu becomes a tab flush with the screen edge */
 .name{transition:transform .55s var(--ease),opacity .3s,visibility .3s}
-.compact:has(.nav) .name{opacity:0;visibility:hidden}
 .compact .nav{padding-right:25px;margin-right:-25px}
 .bio{white-space:pre-line}
 .nav{display:flex;position:relative;padding-left:22px}
