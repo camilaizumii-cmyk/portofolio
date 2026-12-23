@@ -156,3 +156,5 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 /* The orange dot inverts against whatever is behind it; the white "View" circle stays solid. */
 .cursor:not(.view){mix-blend-mode:difference}
 .cursor.link::before{opacity:1}
+/* #00a1ff is the opposite of the orange: with "difference" it shows as #ff5e00 on white and inverts over colours. */
+.cursor:not(.view)::before{background:#00a1ff}
