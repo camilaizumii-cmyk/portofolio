@@ -182,3 +182,7 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 @keyframes name-in{from{opacity:0;transform:translateY(8px)}}
 @keyframes preloader-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.preloader{display:none}.loading .header .name{visibility:visible}}
+/* Fixed widths: nothing shifts when "Play" becomes "Pause", "Mute" becomes "Unmute" or the time runs */
+.player-bar .player-play{width:58px;min-width:0;text-align:center}
+.player-bar [data-do="mute"]{width:68px;text-align:center}
+.player-bar .player-time{width:54px;text-align:center;font-variant-numeric:tabular-nums}
