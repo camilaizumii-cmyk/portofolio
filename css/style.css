@@ -139,16 +139,3 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
   #app{margin-top:95px}
   .header:has(.nav)~#app{margin-top:125px}
 }
-/* Custom cursor */
-.has-cursor,.has-cursor *{cursor:none!important}
-.has-cursor dialog,.has-cursor dialog *{cursor:auto!important}
-.has-cursor dialog button{cursor:pointer!important}
-.cursor{position:fixed;top:0;left:0;z-index:100;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s}
-.cursor.on{opacity:1}
-.cursor::before,.cursor span{position:absolute;translate:-50% -50%}
-.cursor::before{content:"";width:72px;height:72px;border-radius:50%;background:#000;scale:.167;transition:scale .45s cubic-bezier(.22,1,.36,1),opacity .25s}
-.cursor span{color:#000;opacity:0;scale:.6;transition:opacity .2s,scale .45s cubic-bezier(.22,1,.36,1)}
-.cursor.view::before{scale:1;background:#fff}
-.cursor.view span{opacity:1;scale:1;transition-delay:.06s}
-.cursor.down::before{scale:.13}
-.cursor.view.down::before{scale:.9}

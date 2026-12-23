@@ -292,39 +292,3 @@ Promise.all([
 ['contextmenu', 'dragstart'].forEach(type => addEventListener(type, e => {
   if (e.target.closest?.('.media, .lightbox, img, video')) e.preventDefault();
 }));
-
-// Custom cursor (mouse/trackpad only): a black dot that grows into "View" over a project.
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const dot = document.createElement('div');
-  dot.className = 'cursor';
-  dot.setAttribute('aria-hidden', 'true');
-  dot.innerHTML = '<span>View</span>';
-  document.body.append(dot);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = 0, y = 0, cx = 0, cy = 0, frame = 0, seen = false;
-  const move = () => {
-    const k = calm ? 1 : .28;
-    cx += (x - cx) * k; cy += (y - cy) * k;
-    dot.style.translate = `${cx}px ${cy}px`;
-    frame = Math.abs(x - cx) + Math.abs(y - cy) > .1 ? requestAnimationFrame(move) : 0;
-  };
-  const state = el => {
-    // The lightbox sits above everything and embeds swallow the mouse: both keep the system cursor.
-    dot.classList.toggle('on', seen && !!el && !el.closest('iframe, dialog'));
-    dot.classList.toggle('view', !!el?.closest('.work'));
-  };
-  addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    x = e.clientX; y = e.clientY;
-    if (!seen) { seen = true; cx = x; cy = y; document.documentElement.classList.add('has-cursor'); }
-    state(e.target);
-    frame ||= requestAnimationFrame(move);
-  });
-  // The page can move under a still mouse (scroll, navigation).
-  const check = () => seen && state(document.elementFromPoint(x, y));
-  addEventListener('scroll', check, { passive: true });
-  addEventListener('hashchange', () => setTimeout(check, 600));
-  addEventListener('pointerdown', () => dot.classList.add('down'));
-  addEventListener('pointerup', () => { dot.classList.remove('down'); setTimeout(check, 600); });
-  document.documentElement.addEventListener('pointerleave', () => dot.classList.remove('on'));
-}
