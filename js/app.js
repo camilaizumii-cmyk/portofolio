@@ -4,7 +4,7 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, players, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, ahead, players, posters = {}, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
@@ -23,16 +23,19 @@ const embed = url => {
 };
 // YouTube / Vimeo player. "som": true keeps the player's buttons and sound; otherwise it plays
 // muted, on a loop, without buttons, only while on screen (see hydrate).
-function frame(player, title, sound) {
+function frame(player, title, sound, eager = false) {
   const yt = player.includes('youtube');
   // Vimeo videos with sound get the site's own controls instead of Vimeo's.
-  if (sound && !yt) return ui(`<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>`);
+  // A still saved in assets/posters shows at once; the player fades in over it when it starts.
+  const still = !yt && posters[player.match(/video\/(\d+)/)?.[1]];
+  const poster = still ? `<img class="poster" src="${src(still)}" alt="" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">` : '';
+  if (sound && !yt) return ui(`${poster}<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>`);
   const auto = !sound && !reduced.matches;
   const query = !auto ? (yt ? '' : 'dnt=1') : yt
     ? `autoplay=1&mute=1&loop=1&playlist=${player.split('/').pop()}&controls=0&playsinline=1&enablejsapi=1`
     : 'autoplay=1&muted=1&loop=1&controls=0&autopause=0&playsinline=1&dnt=1';
   const url = esc(query ? player + (player.includes('?') ? '&' : '?') + query : player);
-  return `<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  return `${auto ? poster : ''}<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 }
 // Ready-made players only understand messages; this is each service's "play" / "pause".
 const tell = (f, action) => f.contentWindow?.postMessage(JSON.stringify(f.src.includes('youtube')
@@ -51,7 +54,7 @@ function control(box) {
   const el = box.querySelector('iframe,video'), file = el.tagName === 'VIDEO';
   const range = box.querySelector('input'), play = box.querySelector('.player-play span');
   const mute = box.querySelector('[data-do="mute"]'), full = box.querySelector('[data-do="full"]');
-  let playing = false, muted = false, time = 0, duration = 0;
+  let playing = false, muted = false, ready = false, wanted = false, time = 0, duration = 0;
   const post = (method, value) => el.contentWindow?.postMessage(JSON.stringify({ method, value }), VIMEO);
   const paint = () => {
     const ratio = duration ? time / duration : 0;
@@ -64,17 +67,15 @@ function control(box) {
   };
   const setMuted = value => { muted = value; file ? el.muted = value : post('setMuted', value); paint(); };
   // If the browser refuses to start with sound, start muted; "Unmute" is one tap away.
-  const start = () => file ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); }) : post('play');
+  const start = () => file ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); }) : ready ? post('play') : (wanted = true);
   box.pause = () => { if (playing) file ? el.pause() : post('pause'); };
   if (file) {
     el.addEventListener('play', () => { playing = true; paint(); });
     el.addEventListener('pause', () => { playing = false; paint(); });
     el.addEventListener('timeupdate', () => { time = el.currentTime; duration = el.duration || 0; paint(); });
   } else {
-    const listen = () => ['play', 'pause', 'ended', 'timeupdate'].forEach(name => post('addEventListener', name));
-    el.addEventListener('load', listen);
     box.message = ({ event, data: d }) => {
-      if (event === 'ready') listen();
+      if (event === 'ready') { ready = true; if (wanted) post('play'); }
       else if (event === 'play') playing = true;
       else if (event === 'pause' || event === 'ended') playing = false;
       else if (event === 'timeupdate') { time = d.seconds; duration = d.duration; }
@@ -97,10 +98,17 @@ function control(box) {
 }
 addEventListener('message', e => {
   if (e.origin !== VIMEO) return;
-  const box = [...document.querySelectorAll('.player')].find(b => b.querySelector('iframe')?.contentWindow === e.source);
+  const film = [...document.querySelectorAll('iframe')].find(f => f.contentWindow === e.source);
   let message = e.data;
   try { if (typeof message === 'string') message = JSON.parse(message); } catch { return; }
-  if (message) box?.message?.(message);
+  if (!film || !message) return;
+  if (message.event === 'ready') {
+    film.ready = true;
+    ['play', 'pause', 'ended', 'timeupdate'].forEach(value => e.source.postMessage(JSON.stringify({ method: 'addEventListener', value }), VIMEO));
+    if (film.dataset.off) tell(film, 'pause'); // loaded ahead of time, still off screen
+  }
+  if (message.event === 'timeupdate' && message.data.seconds > 0) film.classList.add('live');
+  film.closest('.player')?.message(message);
 });
 
 // projetos.json is edited by hand, so every field is optional and may have the wrong type.
@@ -175,7 +183,7 @@ function home() {
   return `
   <section class="section" id="work"><h2>Selected Works</h2>${projectsFailed ? '<p class="muted">Projects could not be loaded (check projetos.json).</p>' : ''}<div class="works">
     ${projects().map((p, i) => `<a class="work reveal" style="--d:${(i % 2) * 80}ms" href="#/work/${esc(p.slug)}" data-slug="${esc(p.slug)}">
-      <div class="media" style="background:${esc(p.color || '')}">${embed(p.cover) ? frame(embed(p.cover), p.title, false) : media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
+      <div class="media" style="background:${esc(p.color || '')}">${embed(p.cover) ? frame(embed(p.cover), p.title, false, i < 2) : media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
   </div></section>
   <section class="section" id="playground" aria-label="Playground"><h2 class="blank" aria-hidden="true">&nbsp;</h2>${playgroundFailed ? '<p class="muted">Playground could not be loaded (check playground.json).</p>' : ''}<div class="playground">
     ${data.playground.map(piece).join('')}
@@ -199,7 +207,7 @@ function casePage(p) {
     const [w, h] = String(m.proporcao || '16:9').split(':').map(Number);
     const style = `style="${fit ? '' : `aspect-ratio:${w || 16}/${h || 9};`}background:${esc(p.color)}"`;
     const inside = player
-      ? frame(player, alt, m.som === true)
+      ? frame(player, alt, m.som === true, hero)
       : m.som === true && isVideo(url) ? ui(media(url, alt, hero, true)) : media(url, alt, hero);
     return `<div class="media${fit ? ' natural' : ''}${hero ? ' hero' : ' reveal'}" ${style}>${inside}</div>`;
   };
@@ -241,10 +249,19 @@ function hydrate() {
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
   films?.disconnect();
   films = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
-    if (isIntersecting && !f.src) f.src = f.dataset.auto;
-    else if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
+    f.dataset.off = isIntersecting ? '' : '1';
+    if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
   }), { threshold: .2 });
-  app.querySelectorAll('iframe[data-auto]').forEach(f => films.observe(f));
+  // Players load before they scroll into view, so they are already running on arrival.
+  ahead?.disconnect();
+  ahead = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
+    if (!isIntersecting) return;
+    f.src = f.dataset.auto;
+    ahead.unobserve(f);
+  }), { rootMargin: '700px 0px' });
+  app.querySelectorAll('iframe[data-auto]').forEach(f => { ahead.observe(f); films.observe(f); });
+  // If a player never answers, don't leave the still covering it.
+  app.querySelectorAll('.poster + iframe').forEach(f => f.addEventListener('load', () => setTimeout(() => f.ready || f.classList.add('live'), 4000)));
   players?.disconnect();
   players = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
   app.querySelectorAll('.player').forEach(box => { control(box); players.observe(box); });
@@ -368,8 +385,10 @@ Promise.all([
   load('content/site.json'),
   // A typo in projetos.json must not take down the rest of the site.
   load('./projetos.json').catch(err => { console.error(err); projectsFailed = true; return {}; }),
-  load('./playground.json').catch(err => { console.error(err); playgroundFailed = true; return {}; })
-]).then(([site, raw, pieces]) => {
+  load('./playground.json').catch(err => { console.error(err); playgroundFailed = true; return {}; }),
+  load('assets/posters/index.json').catch(() => ({}))
+]).then(([site, raw, pieces, stills]) => {
+    posters = stills;
     data = { ...site, projects: normalize(raw), playground: list(pieces.playground).map(m => typeof m === 'string' ? { url: m } : m) };
     document.querySelector('meta[name=description]').content = data.site.seoDescription || '';
     route();

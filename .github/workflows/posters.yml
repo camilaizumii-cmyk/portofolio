@@ -1,0 +1,33 @@
+name: Video posters
+on:
+  push:
+    branches: [main]
+    paths: [projetos.json, playground.json, scripts/posters.py, .github/workflows/posters.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: posters
+  cancel-in-progress: false
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/posters.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/posters
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza as imagens de capa dos vídeos"
+          git pull --rebase
+          git push
+          # Commits made by a workflow do not rebuild GitHub Pages by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
