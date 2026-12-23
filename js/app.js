@@ -4,14 +4,14 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, players, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
 const isVideo = p => /\.(mp4|webm|mov|m4v|ogv)$/i.test(p);
 const safeUrl = u => /^(https?:|mailto:)/i.test(u || '') ? esc(u) : '';
 const media = (path, alt = '', eager = false, sound = false) => !path ? '' : isVideo(path)
-  ? `<video src="${src(path)}" ${sound ? 'controls' : 'muted loop'} controlslist="nodownload" disablepictureinpicture playsinline preload="none" aria-label="${esc(alt)}"></video>`
+  ? `<video src="${src(path)}" ${sound ? '' : 'muted loop'} controlslist="nodownload" disablepictureinpicture playsinline preload="none" aria-label="${esc(alt)}"></video>`
   : `<img src="${src(path)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 // YouTube / Vimeo link -> player URL
 const embed = url => {
@@ -25,6 +25,8 @@ const embed = url => {
 // muted, on a loop, without buttons, only while on screen (see hydrate).
 function frame(player, title, sound) {
   const yt = player.includes('youtube');
+  // Vimeo videos with sound get the site's own controls instead of Vimeo's.
+  if (sound && !yt) return ui(`<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>`);
   const auto = !sound && !reduced.matches;
   const query = !auto ? (yt ? '' : 'dnt=1') : yt
     ? `autoplay=1&mute=1&loop=1&playlist=${player.split('/').pop()}&controls=0&playsinline=1&enablejsapi=1`
@@ -36,6 +38,70 @@ function frame(player, title, sound) {
 const tell = (f, action) => f.contentWindow?.postMessage(JSON.stringify(f.src.includes('youtube')
   ? { event: 'command', func: `${action}Video`, args: [] } : { method: action }), new URL(f.src).origin);
 const projects = () => data.projects;
+
+const ui = inner => `<div class="player">${inner}<button type="button" class="player-hit" data-do="toggle" aria-label="Play or pause" tabindex="-1"></button>
+  <div class="player-bar"><button type="button" data-do="toggle" class="player-play"><i></i><span>Play</span></button>
+  <input type="range" min="0" max="1000" value="0" aria-label="Video position"><span class="player-time">0:00</span>
+  <button type="button" data-do="mute">Mute</button><button type="button" data-do="full">Full screen</button></div></div>`;
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const VIMEO = 'https://player.vimeo.com';
+
+// Wires one player. A video file is driven directly; Vimeo is driven by messages.
+function control(box) {
+  const el = box.querySelector('iframe,video'), file = el.tagName === 'VIDEO';
+  const range = box.querySelector('input'), play = box.querySelector('.player-play span');
+  const mute = box.querySelector('[data-do="mute"]'), full = box.querySelector('[data-do="full"]');
+  let playing = false, muted = false, time = 0, duration = 0;
+  const post = (method, value) => el.contentWindow?.postMessage(JSON.stringify({ method, value }), VIMEO);
+  const paint = () => {
+    const ratio = duration ? time / duration : 0;
+    box.classList.toggle('playing', playing);
+    play.textContent = playing ? 'Pause' : 'Play';
+    mute.textContent = muted ? 'Unmute' : 'Mute';
+    range.value = ratio * 1000;
+    range.style.setProperty('--p', `${ratio * 100}%`);
+    box.querySelector('.player-time').textContent = clock(time);
+  };
+  const setMuted = value => { muted = value; file ? el.muted = value : post('setMuted', value); paint(); };
+  // If the browser refuses to start with sound, start muted; "Unmute" is one tap away.
+  const start = () => file ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); }) : post('play');
+  box.pause = () => { if (playing) file ? el.pause() : post('pause'); };
+  if (file) {
+    el.addEventListener('play', () => { playing = true; paint(); });
+    el.addEventListener('pause', () => { playing = false; paint(); });
+    el.addEventListener('timeupdate', () => { time = el.currentTime; duration = el.duration || 0; paint(); });
+  } else {
+    const listen = () => ['play', 'pause', 'ended', 'timeupdate'].forEach(name => post('addEventListener', name));
+    el.addEventListener('load', listen);
+    box.message = ({ event, data: d }) => {
+      if (event === 'ready') listen();
+      else if (event === 'play') playing = true;
+      else if (event === 'pause' || event === 'ended') playing = false;
+      else if (event === 'timeupdate') { time = d.seconds; duration = d.duration; }
+      else if (event === 'error' && d?.name === 'NotAllowedError' && d.method === 'play') { setMuted(true); post('play'); }
+      paint();
+    };
+  }
+  full.hidden = !box.requestFullscreen; // iPhone cannot make a whole box full screen
+  box.addEventListener('click', e => {
+    const action = e.target.closest('[data-do]')?.dataset.do;
+    if (action === 'toggle') playing ? box.pause() : start();
+    if (action === 'mute') setMuted(!muted);
+    if (action === 'full') document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
+  });
+  range.addEventListener('input', () => {
+    time = range.value / 1000 * duration;
+    file ? el.currentTime = time : post('setCurrentTime', time);
+    paint();
+  });
+}
+addEventListener('message', e => {
+  if (e.origin !== VIMEO) return;
+  const box = [...document.querySelectorAll('.player')].find(b => b.querySelector('iframe')?.contentWindow === e.source);
+  let message = e.data;
+  try { if (typeof message === 'string') message = JSON.parse(message); } catch { return; }
+  if (message) box?.message?.(message);
+});
 
 // projetos.json is edited by hand, so every field is optional and may have the wrong type.
 const text = v => typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
@@ -109,7 +175,7 @@ function home() {
   return `
   <section class="section" id="work"><h2>Selected Works</h2>${projectsFailed ? '<p class="muted">Projects could not be loaded (check projetos.json).</p>' : ''}<div class="works">
     ${projects().map((p, i) => `<a class="work reveal" style="--d:${(i % 2) * 80}ms" href="#/work/${esc(p.slug)}" data-slug="${esc(p.slug)}">
-      <div class="media" style="background:${esc(p.color || '')}">${media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
+      <div class="media" style="background:${esc(p.color || '')}">${embed(p.cover) ? frame(embed(p.cover), p.title, false) : media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
   </div></section>
   <section class="section" id="playground" aria-label="Playground"><h2 class="blank" aria-hidden="true">&nbsp;</h2>${playgroundFailed ? '<p class="muted">Playground could not be loaded (check playground.json).</p>' : ''}<div class="playground">
     ${data.playground.map(piece).join('')}
@@ -134,7 +200,7 @@ function casePage(p) {
     const style = `style="${fit ? '' : `aspect-ratio:${w || 16}/${h || 9};`}background:${esc(p.color)}"`;
     const inside = player
       ? frame(player, alt, m.som === true)
-      : media(url, alt, hero, m.som === true);
+      : m.som === true && isVideo(url) ? ui(media(url, alt, hero, true)) : media(url, alt, hero);
     return `<div class="media${fit ? ' natural' : ''}${hero ? ' hero' : ' reveal'}" ${style}>${inside}</div>`;
   };
   const items = [...p.midia];
@@ -169,7 +235,7 @@ function hydrate() {
   observer?.disconnect();
   observer = new IntersectionObserver(list => list.forEach(e => {
     const v = e.target.querySelector('video');
-    if (e.isIntersecting) { e.target.classList.add('in'); if (v && !v.controls && !reduced.matches) v.play().catch(() => {}); }
+    if (e.isIntersecting) { e.target.classList.add('in'); if (v && !v.closest('.player') && !reduced.matches) v.play().catch(() => {}); }
     else v?.pause();
   }), { rootMargin: '0px 0px -5% 0px' });
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
@@ -179,6 +245,9 @@ function hydrate() {
     else if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
   }), { threshold: .2 });
   app.querySelectorAll('iframe[data-auto]').forEach(f => films.observe(f));
+  players?.disconnect();
+  players = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
+  app.querySelectorAll('.player').forEach(box => { control(box); players.observe(box); });
   // Videos download nothing until they are close to the screen.
   loader?.disconnect();
   loader = new IntersectionObserver(list => list.forEach(e => {

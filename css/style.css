@@ -145,3 +145,25 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 .view{position:fixed;top:0;left:0;z-index:100;width:0;height:0;pointer-events:none}
 .view span{position:absolute;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;translate:-50% -50%;scale:.4;opacity:0;transition:scale .45s cubic-bezier(.22,1,.36,1),opacity .2s}
 .view.on span{scale:1;opacity:1}
+/* Video with sound: the site's own controls, in the same white tags as the header */
+.player{position:absolute;inset:0;container-type:inline-size}
+.player iframe,.work iframe{pointer-events:none}
+.media.natural>.player{position:relative;inset:auto}
+.media.natural>.player video{position:static;display:block;height:auto}
+.player-hit{position:absolute;inset:0;width:100%}
+.player-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;transition:opacity .35s,transform .55s var(--ease)}
+.player-bar>*{height:29px;line-height:15px;padding:7px 8px;background:#fff;white-space:nowrap}
+.player-bar>[hidden]{display:none}
+.player-play{min-width:62px;text-align:left}
+.player-play i{display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:#ff5e00;vertical-align:2px}
+.player-bar input{flex:1;min-width:40px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;--p:0%}
+.player-bar input::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,#000 var(--p),#e5e5e5 var(--p))}
+.player-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#ff5e00}
+.player-bar input::-moz-range-track{height:1px;background:#e5e5e5}
+.player-bar input::-moz-range-progress{height:1px;background:#000}
+.player-bar input::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:#ff5e00}
+@media (hover:hover){.player.playing:not(:hover):not(:focus-within) .player-bar{opacity:0;transform:translateY(6px)}}
+.player:fullscreen{background:#000}
+.player:fullscreen video{position:absolute;height:100%;object-fit:contain}
+@container (max-width:520px){.player-time{display:none}}
+@container (max-width:340px){.player-bar [data-do="full"]{display:none}}
