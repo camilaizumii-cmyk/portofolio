@@ -224,6 +224,18 @@ function route() {
   } else update();
 }
 
+// Old text drifts up and fades, new text rises in (same easing as the rest of the site).
+async function swapText(el, value) {
+  if (reduced.matches || !el.animate) { el.textContent = value; return; }
+  const id = el.swap = (el.swap || 0) + 1;
+  const out = el.animate({ opacity: [1, 0], transform: ['none', 'translateY(-7px)'] }, { duration: 200, easing: 'ease-in', fill: 'forwards' });
+  await out.finished.catch(() => {});
+  if (id !== el.swap) return out.cancel();
+  el.textContent = value;
+  el.animate({ opacity: [0, 1], transform: ['translateY(7px)', 'none'] }, { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' });
+  out.cancel();
+}
+
 document.addEventListener('click', async e => {
   const section = e.target.closest('[data-section]');
   if (section) {
@@ -237,8 +249,9 @@ document.addEventListener('click', async e => {
       await navigator.clipboard.writeText(copy.dataset.copy);
       copy.style.width = `${copy.getBoundingClientRect().width}px`; // keeps the header from shifting
       const label = copy.querySelector('span');
-      label.textContent = 'Email copied';
-      setTimeout(() => label.textContent = copy.dataset.copy, 1600);
+      clearTimeout(copy.timer);
+      swapText(label, 'Email copied');
+      copy.timer = setTimeout(() => swapText(label, copy.dataset.copy), 1600);
     } catch { location.href = `mailto:${copy.dataset.copy}`; }
   }
   const zoom = e.target.closest('[data-zoom]');

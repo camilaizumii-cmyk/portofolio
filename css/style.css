@@ -130,3 +130,4 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 }
 @keyframes fade-away{to{opacity:0}}
 .case h1+p{margin-top:6px}
+.email>span{display:inline-block}
