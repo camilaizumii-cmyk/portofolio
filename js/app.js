@@ -9,7 +9,7 @@ const src = p => esc(String(p).replace(/^\//, ''));
 const isVideo = p => /\.(mp4|webm|mov|m4v|ogv)$/i.test(p);
 const safeUrl = u => /^(https?:|mailto:)/i.test(u || '') ? esc(u) : '';
 const media = (path, alt = '', eager = false, sound = false) => !path ? '' : isVideo(path)
-  ? `<video src="${src(path)}" ${sound ? 'controls' : 'muted loop'} playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
+  ? `<video src="${src(path)}" ${sound ? 'controls' : 'muted loop'} controlslist="nodownload" disablepictureinpicture playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
   : `<img src="${src(path)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 // YouTube / Vimeo link -> player URL
 const embed = url => {
@@ -233,7 +233,7 @@ document.addEventListener('click', async e => {
   if (zoom) {
     const path = zoom.dataset.zoom;
     lightbox.querySelector('div').innerHTML = isVideo(path)
-      ? `<video src="${esc(path)}" controls autoplay loop playsinline${zoom.hasAttribute('data-sound') ? '' : ' muted'}></video>` : `<img src="${esc(path)}" alt="${esc(zoom.dataset.alt)}">`;
+      ? `<video src="${esc(path)}" controls controlslist="nodownload" disablepictureinpicture autoplay loop playsinline${zoom.hasAttribute('data-sound') ? '' : ' muted'}></video>` : `<img src="${esc(path)}" alt="${esc(zoom.dataset.alt)}">`;
     lightbox.showModal();
   }
 });
@@ -262,3 +262,8 @@ Promise.all([
     addEventListener('hashchange', route);
   })
   .catch(err => { console.error(err); app.textContent = 'Content could not be loaded. Please reload the page.'; });
+
+// Deterrent against casual downloading (cannot stop screenshots or developer tools).
+['contextmenu', 'dragstart'].forEach(type => addEventListener(type, e => {
+  if (e.target.closest?.('.media, .lightbox, img, video')) e.preventDefault();
+}));
