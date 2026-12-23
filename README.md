@@ -52,8 +52,12 @@ Capa de um projeto:
 Peça do Playground (dentro de `"playground"`):
 
 ```json
-{ "url": "assets/uploads/peca.jpg", "altura": 386 }
+{ "url": "assets/uploads/peca.jpg" }
 ```
+
+No Playground, todas as mídias têm a mesma largura e a altura segue a proporção do arquivo.
+
+Vídeo na capa: `"capa": "assets/uploads/capa.mp4",` (ele toca mudo, em loop).
 
 Foto 3x4 (em `content/site.json`):
 

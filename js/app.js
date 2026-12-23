@@ -70,9 +70,11 @@ const row = (label, body) => `<div class="row reveal"><h3>${label}</h3><div>${bo
 // One Playground piece: image, GIF, video file or YouTube/Vimeo link. Every field is optional.
 function piece(m, i) {
   const url = text(m.url), player = embed(url), alt = text(m.descricao);
-  const fit = m.proporcao === 'auto' && url && !player;
+  // Files keep their own proportion at the column width. "altura" only sizes empty slots.
   const [w, h] = String(m.proporcao || '').split(':').map(Number);
-  const ratio = w && h ? `${w}/${h}` : Number(m.altura) ? `362/${Number(m.altura)}` : player ? '16/9' : '1';
+  const fixed = w && h ? `${w}/${h}` : '';
+  const fit = url && !player && !fixed;
+  const ratio = fixed || (player ? '16/9' : Number(m.altura) ? `362/${Number(m.altura)}` : '1');
   const style = `style="${fit ? '' : `aspect-ratio:${ratio};`}--d:${(i % 4) * 70}ms"`;
   const cls = `media reveal${fit ? ' natural' : ''}`;
   if (player) return `<div class="${cls}" ${style}><iframe src="${esc(player)}" title="${esc(alt || 'Video')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
@@ -152,7 +154,7 @@ function hydrate() {
   app.querySelectorAll('img').forEach(img => {
     const done = () => img.classList.add('loaded');
     img.complete ? done() : img.addEventListener('load', done, { once: true });
-    img.addEventListener('error', () => img.remove(), { once: true });
+    img.addEventListener('error', () => { const box = img.closest('.natural'); if (box) { box.classList.remove('natural'); box.style.aspectRatio = '1'; } img.remove(); }, { once: true });
   });
 }
 
