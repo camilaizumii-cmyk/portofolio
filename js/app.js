@@ -4,14 +4,14 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
 const isVideo = p => /\.(mp4|webm|mov|m4v|ogv)$/i.test(p);
 const safeUrl = u => /^(https?:|mailto:)/i.test(u || '') ? esc(u) : '';
 const media = (path, alt = '', eager = false, sound = false) => !path ? '' : isVideo(path)
-  ? `<video src="${src(path)}" ${sound ? 'controls' : 'muted loop'} controlslist="nodownload" disablepictureinpicture playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
+  ? `<video src="${src(path)}" ${sound ? 'controls' : 'muted loop'} controlslist="nodownload" disablepictureinpicture playsinline preload="none" aria-label="${esc(alt)}"></video>`
   : `<img src="${src(path)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 // YouTube / Vimeo link -> player URL
 const embed = url => {
@@ -159,6 +159,12 @@ function hydrate() {
     else v?.pause();
   }), { rootMargin: '0px 0px -5% 0px' });
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
+  // Videos download nothing until they are close to the screen.
+  loader?.disconnect();
+  loader = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.preload = 'metadata'; loader.unobserve(e.target); }
+  }), { rootMargin: '300px' });
+  app.querySelectorAll('video').forEach(v => loader.observe(v));
   app.querySelectorAll('img').forEach(img => {
     const done = () => img.classList.add('loaded');
     img.complete ? done() : img.addEventListener('load', done, { once: true });
