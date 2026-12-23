@@ -371,6 +371,17 @@ const warmer = new IntersectionObserver(list => list.forEach(e => {
   const card = e.target.closest?.('.work');
   if (card) warm(card.dataset.slug);
 }, { passive: true }));
+// Safari can keep the previous title on the tab when only the part after "#" changes,
+// above all during a page transition. Writing it again once things settle makes it catch up.
+let titleTimer;
+function setTitle(title) {
+  clearTimeout(titleTimer);
+  document.title = title;
+  titleTimer = setTimeout(() => {
+    document.title = `${title}\u00a0`;
+    titleTimer = setTimeout(() => document.title = title, 60);
+  }, 900);
+}
 function route() {
   const slug = location.hash.match(/^#\/work\/(.+)$/)?.[1];
   const project = slug && projects().find(p => p.slug === decodeURIComponent(slug));
@@ -391,7 +402,7 @@ function route() {
     caseViews.forEach(el => el.hidden = true);
     const caseView = project && caseFor(project);
     if (caseView) caseView.hidden = false;
-    document.title = project ? `${project.title} — ${data.site.name}` : data.site.name;
+    setTitle(project ? `${project.title} — ${data.site.name}` : data.site.name);
     hydrate();
     // After the preloader, so the home's own videos come first. Skipped in data-saver mode.
     if (!project && !navigator.connection?.saveData) setTimeout(() => homeView.querySelectorAll('.work').forEach(c => warmer.observe(c)), 2500);
