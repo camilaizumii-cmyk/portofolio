@@ -163,7 +163,7 @@ function normalize(raw) {
     const midia = list(p.midia).map(m => typeof m === 'string' ? { url: m } : m);
     const file = midia.map(m => text(m.url)).find(u => u && !embed(u));
     return {
-      title, slug, color: text(p.cor), client: text(p.cliente), description: text(p.descricao),
+      title, slug, tab: text(p.titulo_aba), color: text(p.cor), client: text(p.cliente), description: text(p.descricao),
       cover: text(p.capa) || file || '', caseCover: text(p.capa_case), midia,
       recognition: list(p.premios).map(r => ({ title: text(r.titulo), detail: text(r.detalhe) })).filter(r => r.title || r.detail),
       role: text(p.papel), team: text(p.equipe),
@@ -402,7 +402,7 @@ function route() {
     caseViews.forEach(el => el.hidden = true);
     const caseView = project && caseFor(project);
     if (caseView) caseView.hidden = false;
-    setTitle(project ? `${project.title} — ${data.site.name}` : data.site.name);
+    setTitle(project ? `${project.tab || project.title} — ${data.site.name}` : data.site.name);
     hydrate();
     // After the preloader, so the home's own videos come first. Skipped in data-saver mode.
     if (!project && !navigator.connection?.saveData) setTimeout(() => homeView.querySelectorAll('.work').forEach(c => warmer.observe(c)), 2500);

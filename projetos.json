@@ -72,6 +72,7 @@
     },
     {
       "titulo": "Banco da Amazônia",
+      "titulo_aba": "BASA",
       "slug": "banco-da-amazonia",
       "visivel": true,
       "capa": "https://player.vimeo.com/video/1099784424",

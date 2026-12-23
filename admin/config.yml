@@ -23,6 +23,10 @@ collections:
         label: Título
         widget: string
         required: true
+      - name: titulo_aba
+        label: Título na aba do navegador (opcional)
+        widget: string
+        required: false
       - name: slug
         label: Endereço (ex. minha-marca)
         widget: string
