@@ -123,11 +123,16 @@
       "capa": "",
       "capa_case": "",
       "cor": "#d9d9d9",
-      "cliente": "",
-      "descricao": "",
-      "premios": [],
-      "papel": "",
-      "equipe": "",
+      "cliente": "D&AD",
+      "descricao": "In dermatology, black skin is still an afterthought, making late-stage cancer diagnoses 3x more common. Since 90% of cases are preventable, we hacked the daily skincare ritual to turn routine into prevention. SPOT THE SPOT is a guide for skin cancer on black skin, created via Affinity and Canva. It consists of a viewfinder and the ABCDE's of melanoma, illustrated especially for dark skin, it transforms packaging into a self-exam tool. To scale the impact, we’ve made the template open-source on Canva for any brand to adopt. Design that saves lives by rethinking how we see black skin.",
+      "premios": [
+        {
+          "titulo": "D&AD New Blood Awards 2026",
+          "detalhe": "1x Wood Pencil"
+        }
+      ],
+      "papel": "Responsible for the visual identity.",
+      "equipe": "Design: Camila Izumi, Bárbara Aurichio, Beatriz Cividanes\nCopywriting: Bianca Eiko\nVideo: Lucas Senzaki",
       "midia": [
         {
           "url": "",
