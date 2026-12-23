@@ -84,7 +84,25 @@
       "equipe": "Strategic Direction – Brand, Culture, ESG, and Business: Felipe Luz, Isabel Sobral, Karen Fontana, Rodrigo Valdevite\nStrategy – Brand, Culture, ESG, and Business: Camila Costa, Gabriel Daher, Marina Bruzadin, Mariana Batista, Olivia Moraes, Raquel Botacci, Sofia Barbará, Tatiana Garcia\nBusiness Account: Beatriz Serra, Marina Ribeiro, Vinicius Abreu\nResearch, Data & Insights: Estela Brunhara, Gabriel Azevedo, Isabel Mossato, Jamille Machado, Leonardo Fioretti, Sofia Azevedo\nDesign: Alexandre Ruzzuti, Amanda Emilia, Amanda Oliveira, Camila Izumi, Giulia Paladino, Giulia Ferreira, Giovanna Moretti, Gustavo Pavani, Victor Silva\nType Design (Logotype): Estúdio Fabio Haag\n3D: Vitor Oliani\nDigital UX: Isabela Leandro, Rodrigo Alarcon\nCopywriting: Andressa Trindade, Fernanda Damas, Gabriel Cipriani, Thayná Alves, Elianai Oliveira\nMotion: Francisco Fernandes, César Quirino, Higor Santos, Rebeca Prado, Douglas Khozam\nProduction: Everton Silva\nCustomer Experience (CX): Felipe Montagnoli, Fernanda Lins, Monica Kato",
       "midia": [
         {
+          "url": "assets/uploads/basa-logo.webp",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-telao-arvore.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "descricao": ""
+        },
+        {
           "url": "https://player.vimeo.com/video/1100418547",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-dash.webp",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -93,6 +111,12 @@
           "url": "https://player.vimeo.com/video/1099799357",
           "largura": "inteira",
           "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-telao-musgo.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
           "descricao": ""
         },
         {
