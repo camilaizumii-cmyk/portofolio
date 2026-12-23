@@ -119,3 +119,6 @@ a.link:hover,button:hover>.link,button:focus-visible>.link,.link:focus-visible{b
 img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Menu: always at the far right, never moves. Its white box reaches the screen edge (25px after the text). */
 .nav{padding-right:25px;margin-right:calc(-1 * var(--pad))}
+/* Scrolled: menu text hops 8px inward, like the name; the box stays on the screen edge */
+.nav{transition:padding-right .55s var(--ease)}
+.compact .nav{padding-right:33px}
