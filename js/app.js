@@ -67,6 +67,19 @@ function renderHeader(project) {
 const entries = list => `<div class="stack">${(list || []).map(e => `<div><p>${esc(e.title)}</p><p class="pre muted">${esc(e.detail)}</p></div>`).join('')}</div>`;
 const row = (label, body) => `<div class="row reveal"><h3>${label}</h3><div>${body}</div></div>`;
 
+// One Playground piece: image, GIF, video file or YouTube/Vimeo link. Every field is optional.
+function piece(m, i) {
+  const url = text(m.url), player = embed(url), alt = text(m.descricao);
+  const fit = m.proporcao === 'auto' && url && !player;
+  const [w, h] = String(m.proporcao || '').split(':').map(Number);
+  const ratio = w && h ? `${w}/${h}` : Number(m.altura) ? `362/${Number(m.altura)}` : player ? '16/9' : '1';
+  const style = `style="${fit ? '' : `aspect-ratio:${ratio};`}--d:${(i % 4) * 70}ms"`;
+  const cls = `media reveal${fit ? ' natural' : ''}`;
+  if (player) return `<div class="${cls}" ${style}><iframe src="${esc(player)}" title="${esc(alt || 'Video')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+  if (!url) return `<div class="${cls}" ${style}></div>`;
+  return `<button type="button" class="${cls}" ${style} data-zoom="${src(url)}" data-alt="${esc(alt)}"${m.som === true ? ' data-sound' : ''} aria-label="Open ${esc(alt || 'experiment ' + (i + 1))}">${media(url, alt)}</button>`;
+}
+
 function home() {
   const a = data.about;
   return `
@@ -74,15 +87,8 @@ function home() {
     ${projects().map((p, i) => `<a class="work reveal" style="--d:${(i % 2) * 80}ms" href="#/work/${esc(p.slug)}" data-slug="${esc(p.slug)}">
       <div class="media" style="background:${esc(p.color || '')}">${media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
   </div></section>
-  <section class="section" id="playground" aria-label="Playground"><h2 class="blank" aria-hidden="true">&nbsp;</h2><div class="playground">
-    ${(data.playground || []).map((g, i) => {
-      const fit = g.original && g.media;
-      const style = `style="${fit ? '' : `aspect-ratio:362/${Number(g.height) || 362};`}--d:${(i % 4) * 70}ms"`;
-      const cls = `media reveal${fit ? ' natural' : ''}`;
-      return g.media
-        ? `<button type="button" class="${cls}" ${style} data-zoom="${src(g.media)}" data-alt="${esc(g.alt)}" aria-label="Open ${esc(g.alt || 'experiment ' + (i + 1))}">${media(g.media, g.alt)}</button>`
-        : `<div class="${cls}" ${style}></div>`;
-    }).join('')}
+  <section class="section" id="playground" aria-label="Playground"><h2 class="blank" aria-hidden="true">&nbsp;</h2>${playgroundFailed ? '<p class="muted">Playground could not be loaded (check playground.json).</p>' : ''}<div class="playground">
+    ${data.playground.map(piece).join('')}
   </div></section>
   <section class="section" id="about"><div class="rows">
     <div class="row reveal"><h2>3x4</h2><div class="media portrait">${media(a.portrait, 'Portrait of ' + data.site.name)}</div></div>
@@ -225,7 +231,7 @@ document.addEventListener('click', async e => {
   if (zoom) {
     const path = zoom.dataset.zoom;
     lightbox.querySelector('div').innerHTML = isVideo(path)
-      ? `<video src="${esc(path)}" controls autoplay loop playsinline></video>` : `<img src="${esc(path)}" alt="${esc(zoom.dataset.alt)}">`;
+      ? `<video src="${esc(path)}" controls autoplay loop playsinline${zoom.hasAttribute('data-sound') ? '' : ' muted'}></video>` : `<img src="${esc(path)}" alt="${esc(zoom.dataset.alt)}">`;
     lightbox.showModal();
   }
 });
@@ -241,13 +247,14 @@ addEventListener('resize', spy);
 
 history.scrollRestoration = 'manual';
 const load = path => fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
-let projectsFailed = false;
+let projectsFailed = false, playgroundFailed = false;
 Promise.all([
   load('content/site.json'),
   // A typo in projetos.json must not take down the rest of the site.
-  load('./projetos.json').catch(err => { console.error(err); projectsFailed = true; return {}; })
-]).then(([site, raw]) => {
-    data = { ...site, projects: normalize(raw) };
+  load('./projetos.json').catch(err => { console.error(err); projectsFailed = true; return {}; }),
+  load('./playground.json').catch(err => { console.error(err); playgroundFailed = true; return {}; })
+]).then(([site, raw, pieces]) => {
+    data = { ...site, projects: normalize(raw), playground: list(pieces.playground).map(m => typeof m === 'string' ? { url: m } : m) };
     document.querySelector('meta[name=description]').content = data.site.seoDescription || '';
     route();
     addEventListener('hashchange', route);

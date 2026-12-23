@@ -100,7 +100,7 @@ collections:
           widget: select
           required: false
           default: '16:9'
-          options:
+          options: &id001
           - label: 16x9
             value: '16:9'
           - label: Original
@@ -132,6 +132,43 @@ collections:
         label: Link do repositório
         widget: string
         required: false
+  - name: playground
+    label: Playground
+    file: playground.json
+    format: json
+    fields:
+    - name: playground
+      label: Playground
+      label_singular: Peça
+      widget: list
+      summary: '{{fields.descricao}} {{fields.url}}'
+      fields:
+      - name: url
+        label: Arquivo ou link de vídeo
+        widget: file
+        required: false
+        choose_url: true
+      - name: altura
+        label: Altura (largura 362)
+        widget: number
+        value_type: int
+        required: false
+        default: 362
+      - name: proporcao
+        label: Proporção
+        widget: select
+        required: false
+        default: ''
+        options: *id001
+      - name: descricao
+        label: Descrição da imagem
+        widget: string
+        required: false
+      - name: som
+        label: Vídeo com som
+        widget: boolean
+        required: false
+        default: false
   - name: site
     label: Portfolio
     file: content/site.json
@@ -151,31 +188,6 @@ collections:
       - name: seoDescription
         label: Descrição para o Google
         widget: text
-        required: false
-    - name: playground
-      label: Playground (arraste para reordenar)
-      label_singular: Peça
-      widget: list
-      summary: '{{fields.alt}} {{fields.media}}'
-      fields:
-      - name: media
-        label: Imagem, GIF ou vídeo
-        widget: file
-        required: false
-      - name: original
-        label: Usar a proporção original (ignora a altura)
-        widget: boolean
-        default: false
-        required: false
-      - name: height
-        label: Altura em relação a 362 de largura
-        widget: number
-        value_type: int
-        min: 100
-        max: 900
-        default: 362
-      - name: alt
-        label: Descrição
         required: false
     - name: about
       label: About

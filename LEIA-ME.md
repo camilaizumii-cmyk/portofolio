@@ -50,3 +50,15 @@ No GitHub, abra `projetos.json`, clique no lápis, copie o bloco abaixo para dep
 - `"som": true` mostra os controles e o áudio de um vídeo mp4/webm (sem isso ele toca mudo em loop).
 - Envie as mídias para `assets/uploads` (Add file > Upload files). Nomes sem espaço nem acento;
   maiúsculas e minúsculas fazem diferença.
+
+## Playground (playground.json)
+Funciona como o projetos.json: cada peça é um item da lista. Envie o arquivo para `assets/uploads` e escreva o caminho em `"url"`.
+
+```json
+{ "url": "assets/uploads/peca.jpg", "altura": 386 },
+{ "url": "assets/uploads/peca.gif", "proporcao": "auto" },
+{ "url": "assets/uploads/peca.mp4", "altura": 311 },
+{ "url": "https://vimeo.com/ID-DO-VIDEO" }
+```
+
+A ordem da lista é a ordem no site. Dá para adicionar quantas peças quiser.
