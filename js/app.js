@@ -58,10 +58,10 @@ function renderHeader(project) {
     return;
   }
   header.innerHTML = `${name}<p class="bio muted">${esc(site.bio)}</p>
+    <button type="button" class="email" data-copy="${esc(site.email)}" title="Copy email"><span class="link">${esc(site.email)}</span></button>
     <nav class="nav" aria-label="Sections"><span class="dot" aria-hidden="true"></span><ul>
       ${['work','playground','about'].map(s => `<li><a href="#/" data-section="${s}">${s[0].toUpperCase() + s.slice(1)}</a></li>`).join('')}
-    </ul></nav>
-    <button type="button" class="email" data-copy="${esc(site.email)}" title="Copy email"><span class="link">${esc(site.email)}</span></button>`;
+    </ul></nav>`;
 }
 
 const entries = list => `<div class="stack">${(list || []).map(e => `<div><p>${esc(e.title)}</p><p class="pre muted">${esc(e.detail)}</p></div>`).join('')}</div>`;
@@ -166,8 +166,6 @@ function goTo(id, smooth = true) {
 function spy() {
   ticking = false;
   header.classList.toggle('compact', scrollY > 100);
-  const menu = header.querySelector('.nav, .pager');
-  if (menu) header.style.setProperty('--shift', `${header.clientWidth - menu.offsetLeft - menu.offsetWidth}px`);
   const links = [...header.querySelectorAll('.nav a')];
   if (!links.length) return;
   let index = 0;
