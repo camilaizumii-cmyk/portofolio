@@ -70,6 +70,11 @@
       "link_projeto": "",
       "link_repositorio": ""
     },
+
+
+
+
+    
     {
       "titulo": "Banco da Amazônia",
       "slug": "banco-da-amazonia",
@@ -93,6 +98,11 @@
       "link_projeto": "",
       "link_repositorio": ""
     },
+
+
+
+
+    
     {
       "titulo": "Gupy",
       "slug": "gupy",
@@ -116,10 +126,15 @@
       "link_projeto": "",
       "link_repositorio": ""
     },
+
+
+
+
+    
     {
       "titulo": "Spot the Spot",
       "slug": "spot-the-spot",
-      "visivel": false,
+      "visivel": true,
       "capa": "",
       "capa_case": "",
       "cor": "#d9d9d9",
