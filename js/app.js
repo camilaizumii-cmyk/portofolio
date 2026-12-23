@@ -420,3 +420,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.documentElement.addEventListener('pointerleave', () => set(false));
   addEventListener('blur', () => set(false));
 }
+
+// Preloader: at least 2s, then until the home videos on screen are running, never more than 3.5s.
+const preloader = document.getElementById('preloader');
+(function wait() {
+  const covers = [...document.querySelectorAll('.work iframe')].filter(f => f.getBoundingClientRect().top < innerHeight);
+  const ready = app.childElementCount && covers.every(f => f.classList.contains('live'));
+  if (performance.now() < 3500 && (performance.now() < 2000 || !ready)) return setTimeout(wait, 100);
+  preloader.classList.add('done');
+  setTimeout(() => preloader.remove(), 700);
+})();
