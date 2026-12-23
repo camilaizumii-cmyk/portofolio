@@ -292,3 +292,25 @@ Promise.all([
 ['contextmenu', 'dragstart'].forEach(type => addEventListener(type, e => {
   if (e.target.closest?.('.media, .lightbox, img, video')) e.preventDefault();
 }));
+
+// Over a project, a mouse/trackpad pointer is replaced by a "View" circle. Elsewhere it stays normal.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const view = document.createElement('div');
+  view.className = 'view';
+  view.setAttribute('aria-hidden', 'true');
+  view.innerHTML = '<span>View</span>';
+  document.body.append(view);
+  let x = -1, y = -1;
+  const show = el => view.classList.toggle('on', !!el?.closest('.work'));
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    view.style.translate = `${x}px ${y}px`;
+    show(e.target);
+  });
+  // The page can move under a still mouse (scroll, navigation).
+  const check = () => x >= 0 && show(document.elementFromPoint(x, y));
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('hashchange', () => { view.classList.remove('on'); setTimeout(check, 600); });
+  document.documentElement.addEventListener('pointerleave', () => view.classList.remove('on'));
+}
