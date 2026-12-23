@@ -4,7 +4,7 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, ahead, players, posters = {}, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, players, posters = {}, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
@@ -29,13 +29,13 @@ function frame(player, title, sound, eager = false) {
   // A still saved in assets/posters shows at once; the player fades in over it when it starts.
   const still = !yt && posters[player.match(/video\/(\d+)/)?.[1]];
   const poster = still ? `<img class="poster" src="${src(still)}" alt="" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">` : '';
-  if (sound && !yt) return ui(`${poster}<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>`);
+  if (sound && !yt) return ui(`<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>${poster}`);
   const auto = !sound && !reduced.matches;
   const query = !auto ? (yt ? '' : 'dnt=1') : yt
     ? `autoplay=1&mute=1&loop=1&playlist=${player.split('/').pop()}&controls=0&playsinline=1&enablejsapi=1`
     : 'autoplay=1&muted=1&loop=1&controls=0&autopause=0&playsinline=1&dnt=1';
   const url = esc(query ? player + (player.includes('?') ? '&' : '?') + query : player);
-  return `${auto ? poster : ''}<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  return `<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>${auto ? poster : ''}`;
 }
 // Ready-made players only understand messages; this is each service's "play" / "pause".
 const tell = (f, action) => f.contentWindow?.postMessage(JSON.stringify(f.src.includes('youtube')
@@ -86,7 +86,10 @@ function control(box) {
   full.hidden = !box.requestFullscreen; // iPhone cannot make a whole box full screen
   box.addEventListener('click', e => {
     const action = e.target.closest('[data-do]')?.dataset.do;
-    if (action === 'toggle') playing ? box.pause() : start();
+    if (action === 'toggle') {
+      playing ? box.pause() : start();
+      setTimeout(() => el.classList.add('live'), 1500);
+    }
     if (action === 'mute') setMuted(!muted);
     if (action === 'full') document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
   });
@@ -105,7 +108,6 @@ addEventListener('message', e => {
   if (message.event === 'ready') {
     film.ready = true;
     ['play', 'pause', 'ended', 'timeupdate'].forEach(value => e.source.postMessage(JSON.stringify({ method: 'addEventListener', value }), VIMEO));
-    if (film.dataset.off) tell(film, 'pause'); // loaded ahead of time, still off screen
   }
   if (message.event === 'timeupdate' && message.data.seconds > 0) film.classList.add('live');
   film.closest('.player')?.message(message);
@@ -249,19 +251,12 @@ function hydrate() {
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
   films?.disconnect();
   films = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
-    f.dataset.off = isIntersecting ? '' : '1';
-    if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
-  }), { threshold: .2 });
-  // Players load before they scroll into view, so they are already running on arrival.
-  ahead?.disconnect();
-  ahead = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
-    if (!isIntersecting) return;
-    f.src = f.dataset.auto;
-    ahead.unobserve(f);
-  }), { rootMargin: '700px 0px' });
-  app.querySelectorAll('iframe[data-auto]').forEach(f => { ahead.observe(f); films.observe(f); });
-  // If a player never answers, don't leave the still covering it.
-  app.querySelectorAll('.poster + iframe').forEach(f => f.addEventListener('load', () => setTimeout(() => f.ready || f.classList.add('live'), 4000)));
+    if (isIntersecting && !f.src) f.src = f.dataset.auto;
+    else if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
+  }), { rootMargin: '200px 0px' });
+  app.querySelectorAll('iframe[data-auto]').forEach(f => films.observe(f));
+  // The still never stays longer than this, even if the player doesn't report that it started.
+  app.querySelectorAll('iframe[data-auto]:has(+ .poster)').forEach(f => f.addEventListener('load', () => setTimeout(() => f.classList.add('live'), 2500)));
   players?.disconnect();
   players = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
   app.querySelectorAll('.player').forEach(box => { control(box); players.observe(box); });

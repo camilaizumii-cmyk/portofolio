@@ -167,7 +167,7 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 .player:fullscreen video{position:absolute;height:100%;object-fit:contain}
 @container (max-width:520px){.player-time{display:none}}
 @container (max-width:340px){.player-bar [data-do="full"]{display:none}}
-/* Video stills */
-.media img.poster{transition:transform 1.1s var(--ease),opacity .2s}
-.poster+iframe{opacity:0;transition:opacity .25s}
-.poster+iframe.live{opacity:1}
+/* Video stills: on top of the player, fading away once it runs */
+.media img.poster{z-index:1;pointer-events:none;transition:transform 1.1s var(--ease),opacity .25s}
+.media iframe.live+img.poster{opacity:0}
+.player-hit,.player-bar{z-index:2}
