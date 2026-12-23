@@ -77,6 +77,7 @@ function sync(film) {
     tell(film, on ? 'playVideo' : 'pauseVideo');
     if (!on) tell(film, 'seekTo', [0, true]);
   } else {
+    if (on) setTimeout(() => film.dataset.on === '1' && film.classList.add('live'), 3000); // the still never stays
     // Reads data-on again after each wait, in case the video moved on or off screen meanwhile.
     vimeo(film).then(async player => {
       if (film.dataset.on === '1') return player.play();
@@ -351,7 +352,37 @@ function spy() {
 
 // The home page is built once and then only hidden, so its videos and images don't load again.
 const view = () => app.appendChild(document.createElement('div'));
-let homeView, caseView;
+let homeView;
+// Each case is built once and kept, so its players don't load again.
+const caseViews = new Map();
+function caseFor(project) {
+  let el = caseViews.get(project.slug);
+  if (!el) {
+    el = view();
+    el.hidden = true;
+    el.innerHTML = casePage(project);
+    caseViews.set(project.slug, el);
+  }
+  return el;
+}
+// Gets a case's first video ready, paused at the start, while the visitor is still on the home.
+function warm(slug) {
+  const project = projects().find(p => p.slug === slug);
+  const film = project && caseFor(project).querySelector('.hero iframe[data-auto]');
+  if (!film || film.src) return;
+  film.dataset.on = '';
+  film.src = film.dataset.auto;
+  sync(film);
+}
+const warmer = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  warmer.unobserve(e.target);
+  warm(e.target.dataset.slug);
+}));
+['pointerover', 'touchstart', 'focusin'].forEach(type => addEventListener(type, e => {
+  const card = e.target.closest?.('.work');
+  if (card) warm(card.dataset.slug);
+}, { passive: true }));
 function route() {
   const slug = location.hash.match(/^#\/work\/(.+)$/)?.[1];
   const project = slug && projects().find(p => p.slug === decodeURIComponent(slug));
@@ -367,15 +398,18 @@ function route() {
 
   const update = () => {
     renderHeader(project);
-    caseView ||= view();
     if (!project && !homeView) { homeView = view(); homeView.innerHTML = home(); }
     if (homeView) homeView.hidden = !!project;
     document.documentElement.classList.remove('player-open');
-    caseView.innerHTML = project ? casePage(project) : '';
+    caseViews.forEach(el => el.hidden = true);
+    const caseView = project && caseFor(project);
+    if (caseView) caseView.hidden = false;
     document.title = project ? `${project.title} — ${data.site.name}` : data.site.name;
     hydrate();
+    // After the preloader, so the home's own videos come first. Skipped in data-saver mode.
+    if (!project && !navigator.connection?.saveData) setTimeout(() => homeView.querySelectorAll('.work').forEach(c => warmer.observe(c)), 2500);
     requestAnimationFrame(spy);
-    if (project) { name(app.querySelector('.hero')); scrollTo({ top: 0, behavior: 'instant' }); }
+    if (project) { name(caseView.querySelector('.hero')); scrollTo({ top: 0, behavior: 'instant' }); }
     else {
       if (pendingSection) goTo(pendingSection, false);
       else scrollTo({ top: homeScroll, behavior: 'instant' });
