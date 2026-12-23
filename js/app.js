@@ -4,7 +4,7 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
@@ -21,6 +21,20 @@ const embed = url => {
   const hash = vm && (vm[2] || String(url).match(/[?&]h=(\w+)/)?.[1]);
   return vm ? `https://player.vimeo.com/video/${vm[1]}${hash ? '?h=' + hash : ''}` : '';
 };
+// YouTube / Vimeo player. "som": true keeps the player's buttons and sound; otherwise it plays
+// muted, on a loop, without buttons, only while on screen (see hydrate).
+function frame(player, title, sound) {
+  const yt = player.includes('youtube');
+  const auto = !sound && !reduced.matches;
+  const query = !auto ? (yt ? '' : 'dnt=1') : yt
+    ? `autoplay=1&mute=1&loop=1&playlist=${player.split('/').pop()}&controls=0&playsinline=1&enablejsapi=1`
+    : 'autoplay=1&muted=1&loop=1&controls=0&autopause=0&playsinline=1&dnt=1';
+  const url = esc(query ? player + (player.includes('?') ? '&' : '?') + query : player);
+  return `<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+}
+// Ready-made players only understand messages; this is each service's "play" / "pause".
+const tell = (f, action) => f.contentWindow?.postMessage(JSON.stringify(f.src.includes('youtube')
+  ? { event: 'command', func: `${action}Video`, args: [] } : { method: action }), new URL(f.src).origin);
 const projects = () => data.projects;
 
 // projetos.json is edited by hand, so every field is optional and may have the wrong type.
@@ -85,7 +99,7 @@ function piece(m, i) {
   const ratio = fixed || (player ? '16/9' : Number(m.altura) ? `362/${Number(m.altura)}` : '1');
   const style = `style="${fit ? '' : `aspect-ratio:${ratio};`}--d:${(i % 4) * 70}ms"`;
   const cls = `media reveal${fit ? ' natural' : ''}`;
-  if (player) return `<div class="${cls}" ${style}><iframe src="${esc(player)}" title="${esc(alt || 'Video')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+  if (player) return `<div class="${cls}" ${style}>${frame(player, alt || 'Video', m.som === true)}</div>`;
   if (!url) return `<div class="${cls}" ${style}></div>`;
   return `<button type="button" class="${cls}" ${style} data-zoom="${src(url)}" data-alt="${esc(alt)}"${m.som === true ? ' data-sound' : ''} aria-label="Open ${esc(alt || 'experiment ' + (i + 1))}">${media(url, alt)}</button>`;
 }
@@ -119,7 +133,7 @@ function casePage(p) {
     const [w, h] = String(m.proporcao || '16:9').split(':').map(Number);
     const style = `style="${fit ? '' : `aspect-ratio:${w || 16}/${h || 9};`}background:${esc(p.color)}"`;
     const inside = player
-      ? `<iframe src="${esc(player)}" title="${esc(alt)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+      ? frame(player, alt, m.som === true)
       : media(url, alt, hero, m.som === true);
     return `<div class="media${fit ? ' natural' : ''}${hero ? ' hero' : ' reveal'}" ${style}>${inside}</div>`;
   };
@@ -159,6 +173,12 @@ function hydrate() {
     else v?.pause();
   }), { rootMargin: '0px 0px -5% 0px' });
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
+  films?.disconnect();
+  films = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
+    if (isIntersecting && !f.src) f.src = f.dataset.auto;
+    else if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
+  }), { threshold: .2 });
+  app.querySelectorAll('iframe[data-auto]').forEach(f => films.observe(f));
   // Videos download nothing until they are close to the screen.
   loader?.disconnect();
   loader = new IntersectionObserver(list => list.forEach(e => {

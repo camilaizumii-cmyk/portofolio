@@ -120,7 +120,7 @@ collections:
           widget: string
           required: false
         - name: som
-          label: Vídeo com som
+          label: Vídeo com som e botões (video case)
           widget: boolean
           required: false
           default: false
@@ -165,7 +165,7 @@ collections:
         widget: string
         required: false
       - name: som
-        label: Vídeo com som
+        label: Vídeo com som e botões (video case)
         widget: boolean
         required: false
         default: false
