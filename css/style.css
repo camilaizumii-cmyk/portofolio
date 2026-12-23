@@ -131,3 +131,11 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 @keyframes fade-away{to{opacity:0}}
 .case h1+p{margin-top:6px}
 .email>span{display:inline-block}
+/* Header pinned to the window: it can't nudge up or down while scrolling. #app keeps the same starting point. */
+.header{position:fixed;left:var(--pad);right:var(--pad)}
+#app{margin-top:165px}
+.header:has(.nav)~#app{margin-top:195px}
+@media (max-width:640px){
+  #app{margin-top:95px}
+  .header:has(.nav)~#app{margin-top:125px}
+}
