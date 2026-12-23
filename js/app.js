@@ -44,7 +44,7 @@ const projects = () => data.projects;
 const ui = inner => `<div class="player">${inner}<button type="button" class="player-hit" data-do="toggle" aria-label="Play or pause" tabindex="-1"></button>
   <div class="player-bar"><button type="button" data-do="toggle" class="player-play"><span>Play</span></button>
   <input type="range" min="0" max="1000" value="0" aria-label="Video position"><span class="player-time">0:00</span>
-  <button type="button" data-do="mute">Mute</button><button type="button" data-do="full">Full screen</button></div></div>`;
+  <button type="button" data-do="mute">Mute</button></div></div>`;
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const VIMEO = 'https://player.vimeo.com';
 
@@ -66,17 +66,8 @@ function vimeo(frameEl) {
 }
 
 // Silent loops: they start from the beginning when they reach the screen, and wait at 0 while away.
-let solo = false; // true while one video fills the screen
-const wanted = film => !solo && film.dataset.on === '1';
-// In full screen the other videos stop, so they don't compete for the processor and the connection.
-function focusOne(on) {
-  if (solo === on) return;
-  solo = on;
-  app.querySelectorAll('iframe[data-auto], video[loop]').forEach(f => f.dataset.on === '1' && sync(f));
-}
-addEventListener('fullscreenchange', () => focusOne(!!document.fullscreenElement));
 function sync(film) {
-  const on = wanted(film);
+  const on = film.dataset.on === '1';
   if (film.tagName === 'VIDEO') {
     if (on) film.play().catch(() => {});
     else { film.pause(); if (film.readyState) film.currentTime = 0; }
@@ -89,7 +80,7 @@ function sync(film) {
     if (on) setTimeout(() => film.dataset.on === '1' && film.classList.add('live'), 3000); // the still never stays
     // Reads data-on again after each wait, in case the video moved on or off screen meanwhile.
     vimeo(film).then(async player => {
-      if (wanted(film)) return player.play();
+      if (film.dataset.on === '1') return player.play();
       await player.pause();
       await player.setCurrentTime(0);
     }).catch(() => {});
@@ -104,7 +95,7 @@ function restart(film) {
 function control(box) {
   const el = box.querySelector('iframe,video'), file = el.tagName === 'VIDEO';
   const range = box.querySelector('input'), label = box.querySelector('.player-play span');
-  const mute = box.querySelector('[data-do="mute"]'), full = box.querySelector('[data-do="full"]');
+  const mute = box.querySelector('[data-do="mute"]');
   let playing = false, muted = false, time = 0, duration = 0;
   const paint = () => {
     const ratio = duration ? time / duration : 0;
@@ -142,18 +133,6 @@ function control(box) {
     ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); })
     : api().then(p => p.play().catch(() => { setMuted(true); return p.play(); })).catch(() => {});
   box.pause = () => { if (playing) file ? el.pause() : api().then(p => p.pause()).catch(() => {}); };
-  const maximize = on => {
-    box.classList.toggle('maximized', on);
-    focusOne(on);
-    document.documentElement.classList.toggle('player-open', on);
-    full.textContent = on ? 'Close' : 'Full screen';
-  };
-  const toggleFull = () => {
-    if (!box.requestFullscreen) return maximize(!box.classList.contains('maximized'));
-    document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
-  };
-  box.addEventListener('fullscreenchange', () => full.textContent = document.fullscreenElement === box ? 'Close' : 'Full screen');
-  box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('maximized')) { e.stopPropagation(); maximize(false); } });
   box.addEventListener('click', e => {
     const action = e.target.closest('[data-do]')?.dataset.do;
     if (action === 'toggle') {
@@ -161,7 +140,6 @@ function control(box) {
       setTimeout(() => el.classList.add('live'), 1500);
     }
     if (action === 'mute') setMuted(!muted);
-    if (action === 'full') toggleFull();
   });
   range.addEventListener('input', () => {
     time = range.value / 1000 * duration;
@@ -410,9 +388,6 @@ function route() {
     renderHeader(project);
     if (!project && !homeView) { homeView = view(); homeView.innerHTML = home(); }
     if (homeView) homeView.hidden = !!project;
-    document.documentElement.classList.remove('player-open');
-    app.querySelectorAll('.player.maximized').forEach(b => { b.classList.remove('maximized'); b.querySelector('[data-do="full"]').textContent = 'Full screen'; });
-    focusOne(false);
     caseViews.forEach(el => el.hidden = true);
     const caseView = project && caseFor(project);
     if (caseView) caseView.hidden = false;
