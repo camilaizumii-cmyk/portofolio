@@ -129,3 +129,4 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
   .intro{animation:fade-away linear both;animation-timeline:scroll(root);animation-range:0px 60px}
 }
 @keyframes fade-away{to{opacity:0}}
+.case h1+p{margin-top:6px}
