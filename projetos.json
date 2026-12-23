@@ -115,6 +115,29 @@
       ],
       "link_projeto": "",
       "link_repositorio": ""
+    },
+    {
+      "titulo": "Spot the Spot",
+      "slug": "spot-the-spot",
+      "visivel": false,
+      "capa": "",
+      "capa_case": "",
+      "cor": "#d9d9d9",
+      "cliente": "",
+      "descricao": "",
+      "premios": [],
+      "papel": "",
+      "equipe": "",
+      "midia": [
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        }
+      ],
+      "link_projeto": "",
+      "link_repositorio": ""
     }
   ]
 }
