@@ -4,7 +4,7 @@ const header = document.getElementById('header');
 const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, players, posters = {}, ticking = false;
+let data, homeScroll = 0, current = null, pendingSection = null, observer, loader, films, ahead, players, posters = {}, ticking = false;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => esc(String(p).replace(/^\//, ''));
@@ -29,7 +29,7 @@ function frame(player, title, sound, eager = false) {
   // A still saved in assets/posters shows at once; the player fades in over it when it starts.
   const still = !yt && posters[player.match(/video\/(\d+)/)?.[1]];
   const poster = still ? `<img class="poster" src="${src(still)}" alt="" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">` : '';
-  if (sound && !yt) return ui(`<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>${poster}`);
+  if (sound && !yt) return ui(`<iframe src="${esc(player + (player.includes('?') ? '&' : '?'))}controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;dnt=1" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" tabindex="-1"></iframe>${poster}`);
   const auto = !sound && !reduced.matches;
   const query = !auto ? (yt ? '' : 'dnt=1') : yt
     ? `autoplay=1&mute=1&loop=1&playlist=${player.split('/').pop()}&controls=0&playsinline=1&enablejsapi=1`
@@ -37,52 +37,101 @@ function frame(player, title, sound, eager = false) {
   const url = esc(query ? player + (player.includes('?') ? '&' : '?') + query : player);
   return `<iframe ${auto ? `data-auto="${url}" tabindex="-1"` : `src="${url}" loading="lazy"`} title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>${auto ? poster : ''}`;
 }
-// Ready-made players only understand messages; this is each service's "play" / "pause".
-const tell = (f, action) => f.contentWindow?.postMessage(JSON.stringify(f.src.includes('youtube')
-  ? { event: 'command', func: `${action}Video`, args: [] } : { method: action }), new URL(f.src).origin);
+// YouTube players only understand messages.
+const tell = (f, func, args = []) => f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), new URL(f.src).origin);
 const projects = () => data.projects;
 
 const ui = inner => `<div class="player">${inner}<button type="button" class="player-hit" data-do="toggle" aria-label="Play or pause" tabindex="-1"></button>
-  <div class="player-bar"><button type="button" data-do="toggle" class="player-play"><i></i><span>Play</span></button>
+  <div class="player-bar"><button type="button" data-do="toggle" class="player-play"><span>Play</span></button>
   <input type="range" min="0" max="1000" value="0" aria-label="Video position"><span class="player-time">0:00</span>
   <button type="button" data-do="mute">Mute</button><button type="button" data-do="full">Full screen</button></div></div>`;
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const VIMEO = 'https://player.vimeo.com';
 
-// Wires one player. A video file is driven directly; Vimeo is driven by messages.
+// Vimeo's own library, fetched only when a page has a Vimeo video.
+let sdk;
+function vimeo(frameEl) {
+  sdk ||= new Promise((ok, fail) => {
+    const script = document.createElement('script');
+    script.src = `${VIMEO}/api/player.js`;
+    script.onload = () => ok(window.Vimeo.Player);
+    script.onerror = () => { sdk = null; fail(); };
+    document.head.append(script);
+  });
+  return frameEl.api ||= sdk.then(Player => {
+    const player = new Player(frameEl);
+    player.on('timeupdate', ({ seconds }) => seconds > .05 && frameEl.classList.add('live')); // lifts the still
+    return player;
+  });
+}
+
+// Silent loops: they start from the beginning when they reach the screen, and wait at 0 while away.
+function sync(film) {
+  const on = film.dataset.on === '1';
+  if (film.tagName === 'VIDEO') {
+    if (on) film.play().catch(() => {});
+    else { film.pause(); if (film.readyState) film.currentTime = 0; }
+  } else if (!film.src) {
+    return;
+  } else if (film.src.includes('youtube')) {
+    tell(film, on ? 'playVideo' : 'pauseVideo');
+    if (!on) tell(film, 'seekTo', [0, true]);
+  } else {
+    // Reads data-on again after each wait, in case the video moved on or off screen meanwhile.
+    vimeo(film).then(async player => {
+      if (film.dataset.on === '1') return player.play();
+      await player.pause();
+      await player.setCurrentTime(0);
+    }).catch(() => {});
+  }
+}
+function restart(film) {
+  if (film.tagName === 'VIDEO') { film.currentTime = 0; film.play().catch(() => {}); }
+  else if (film.src?.includes('vimeo')) vimeo(film).then(p => p.setCurrentTime(0).then(() => p.play())).catch(() => {});
+}
+
+// Wires the controls of one video with sound.
 function control(box) {
   const el = box.querySelector('iframe,video'), file = el.tagName === 'VIDEO';
-  const range = box.querySelector('input'), play = box.querySelector('.player-play span');
+  const range = box.querySelector('input'), label = box.querySelector('.player-play span');
   const mute = box.querySelector('[data-do="mute"]'), full = box.querySelector('[data-do="full"]');
-  let playing = false, muted = false, ready = false, wanted = false, time = 0, duration = 0;
-  const post = (method, value) => el.contentWindow?.postMessage(JSON.stringify({ method, value }), VIMEO);
+  let playing = false, muted = false, time = 0, duration = 0;
   const paint = () => {
     const ratio = duration ? time / duration : 0;
     box.classList.toggle('playing', playing);
-    play.textContent = playing ? 'Pause' : 'Play';
+    label.textContent = playing ? 'Pause' : 'Play';
     mute.textContent = muted ? 'Unmute' : 'Mute';
     range.value = ratio * 1000;
     range.style.setProperty('--p', `${ratio * 100}%`);
     box.querySelector('.player-time').textContent = clock(time);
   };
-  const setMuted = value => { muted = value; file ? el.muted = value : post('setMuted', value); paint(); };
-  // If the browser refuses to start with sound, start muted; "Unmute" is one tap away.
-  const start = () => file ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); }) : ready ? post('play') : (wanted = true);
-  box.pause = () => { if (playing) file ? el.pause() : post('pause'); };
+  const state = value => { playing = value; paint(); };
+  const progress = (seconds, total) => { time = seconds; duration = total || duration; paint(); };
+  const api = () => vimeo(el);
   if (file) {
-    el.addEventListener('play', () => { playing = true; paint(); });
-    el.addEventListener('pause', () => { playing = false; paint(); });
-    el.addEventListener('timeupdate', () => { time = el.currentTime; duration = el.duration || 0; paint(); });
+    el.addEventListener('play', () => state(true));
+    el.addEventListener('pause', () => state(false));
+    el.addEventListener('timeupdate', () => progress(el.currentTime, el.duration));
+    el.addEventListener('loadedmetadata', () => progress(0, el.duration));
   } else {
-    box.message = ({ event, data: d }) => {
-      if (event === 'ready') { ready = true; if (wanted) post('play'); }
-      else if (event === 'play') playing = true;
-      else if (event === 'pause' || event === 'ended') playing = false;
-      else if (event === 'timeupdate') { time = d.seconds; duration = d.duration; }
-      else if (event === 'error' && d?.name === 'NotAllowedError' && d.method === 'play') { setMuted(true); post('play'); }
-      paint();
-    };
+    api().then(player => {
+      player.on('play', () => state(true));
+      player.on('pause', () => state(false));
+      player.on('ended', () => state(false));
+      player.on('timeupdate', d => progress(d.seconds, d.duration));
+      player.getDuration().then(total => progress(time, total));
+    }).catch(() => {});
   }
+  const setMuted = value => {
+    muted = value;
+    file ? el.muted = value : api().then(p => p.setMuted(value)).catch(() => {});
+    paint();
+  };
+  // If the browser refuses to start with sound, start muted; "Unmute" is one tap away.
+  const start = () => file
+    ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); })
+    : api().then(p => p.play().catch(() => { setMuted(true); return p.play(); })).catch(() => {});
+  box.pause = () => { if (playing) file ? el.pause() : api().then(p => p.pause()).catch(() => {}); };
   full.hidden = !box.requestFullscreen; // iPhone cannot make a whole box full screen
   box.addEventListener('click', e => {
     const action = e.target.closest('[data-do]')?.dataset.do;
@@ -95,23 +144,10 @@ function control(box) {
   });
   range.addEventListener('input', () => {
     time = range.value / 1000 * duration;
-    file ? el.currentTime = time : post('setCurrentTime', time);
+    file ? el.currentTime = time : api().then(p => p.setCurrentTime(time)).catch(() => {});
     paint();
   });
 }
-addEventListener('message', e => {
-  if (e.origin !== VIMEO) return;
-  const film = [...document.querySelectorAll('iframe')].find(f => f.contentWindow === e.source);
-  let message = e.data;
-  try { if (typeof message === 'string') message = JSON.parse(message); } catch { return; }
-  if (!film || !message) return;
-  if (message.event === 'ready') {
-    film.ready = true;
-    ['play', 'pause', 'ended', 'timeupdate'].forEach(value => e.source.postMessage(JSON.stringify({ method: 'addEventListener', value }), VIMEO));
-  }
-  if (message.event === 'timeupdate' && message.data.seconds > 0) film.classList.add('live');
-  film.closest('.player')?.message(message);
-});
 
 // projetos.json is edited by hand, so every field is optional and may have the wrong type.
 const text = v => typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
@@ -244,19 +280,29 @@ function casePage(p) {
 function hydrate() {
   observer?.disconnect();
   observer = new IntersectionObserver(list => list.forEach(e => {
-    const v = e.target.querySelector('video');
-    if (e.isIntersecting) { e.target.classList.add('in'); if (v && !v.closest('.player') && !reduced.matches) v.play().catch(() => {}); }
-    else v?.pause();
+    if (e.isIntersecting) e.target.classList.add('in');
   }), { rootMargin: '0px 0px -5% 0px' });
   app.querySelectorAll('.reveal, .hero').forEach(el => observer.observe(el));
+  // A video counts as "on screen" once a third of it shows, and as gone only when none of it does.
   films?.disconnect();
-  films = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
-    if (isIntersecting && !f.src) f.src = f.dataset.auto;
-    else if (f.src) tell(f, isIntersecting ? 'play' : 'pause');
-  }), { rootMargin: '200px 0px' });
-  app.querySelectorAll('iframe[data-auto]').forEach(f => films.observe(f));
-  // The still never stays longer than this, even if the player doesn't report that it started.
-  app.querySelectorAll('iframe[data-auto]:has(+ .poster)').forEach(f => f.addEventListener('load', () => setTimeout(() => f.classList.add('live'), 2500)));
+  films = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting, intersectionRatio }) => {
+    const on = isIntersecting && intersectionRatio >= .35 ? '1' : !isIntersecting ? '' : f.dataset.on;
+    if (on === f.dataset.on) return;
+    f.dataset.on = on;
+    sync(f);
+  }), { threshold: [0, .35] });
+  // Players load before they scroll into view, then wait at the first frame.
+  ahead?.disconnect();
+  ahead = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
+    if (!isIntersecting) return;
+    ahead.unobserve(f);
+    f.src = f.dataset.auto;
+    // The still never stays longer than this, even if the player doesn't report that it started.
+    f.addEventListener('load', () => setTimeout(() => f.dataset.on === '1' && f.classList.add('live'), 3000), { once: true });
+    sync(f);
+  }), { rootMargin: '700px 0px' });
+  app.querySelectorAll('iframe[data-auto]').forEach(f => { f.dataset.on = ''; ahead.observe(f); films.observe(f); });
+  if (!reduced.matches) app.querySelectorAll('video[loop]').forEach(v => { v.dataset.on = ''; films.observe(v); });
   players?.disconnect();
   players = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
   app.querySelectorAll('.player').forEach(box => { control(box); players.observe(box); });
@@ -422,11 +468,23 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 
 // Preloader: at least 2s, then until the home videos on screen are running, never more than 3.5s.
+// Leaving, the name travels to its place in the header and the white fades to reveal the page.
 const preloader = document.getElementById('preloader');
+document.documentElement.classList.add('loading');
 (function wait() {
-  const covers = [...document.querySelectorAll('.work iframe')].filter(f => f.getBoundingClientRect().top < innerHeight);
-  const ready = app.childElementCount && covers.every(f => f.classList.contains('live'));
+  const onScreen = () => [...app.querySelectorAll('.work iframe, .work video')].filter(f => f.getBoundingClientRect().top < innerHeight);
+  const ready = app.childElementCount && onScreen().every(f => f.tagName === 'VIDEO' || f.classList.contains('live'));
   if (performance.now() < 3500 && (performance.now() < 2000 || !ready)) return setTimeout(wait, 100);
+  const word = preloader.querySelector('b'), target = header.querySelector('.name');
+  if (target) {
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    const to = range.getBoundingClientRect();
+    range.selectNodeContents(word);
+    const from = range.getBoundingClientRect();
+    word.style.translate = `${to.left - from.left}px ${to.top - from.top}px`;
+  }
   preloader.classList.add('done');
-  setTimeout(() => preloader.remove(), 700);
+  onScreen().forEach(restart); // the home opens with its videos at the very start
+  setTimeout(() => { document.documentElement.classList.remove('loading'); preloader.remove(); }, 1000);
 })();
