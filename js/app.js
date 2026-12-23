@@ -301,7 +301,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   view.innerHTML = '<span>View</span>';
   document.body.append(view);
   let x = -1, y = -1;
-  const show = el => view.classList.toggle('on', !!el?.closest('.work'));
+  // One switch for both, so the circle and the hidden pointer can never get out of step.
+  const set = on => { view.classList.toggle('on', on); document.documentElement.classList.toggle('viewing', on); };
+  const show = el => set(!!el?.closest('.work'));
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
@@ -311,6 +313,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   // The page can move under a still mouse (scroll, navigation).
   const check = () => x >= 0 && show(document.elementFromPoint(x, y));
   addEventListener('scroll', check, { passive: true });
-  addEventListener('hashchange', () => { view.classList.remove('on'); setTimeout(check, 600); });
-  document.documentElement.addEventListener('pointerleave', () => view.classList.remove('on'));
+  addEventListener('hashchange', () => { set(false); setTimeout(check, 600); });
+  document.documentElement.addEventListener('pointerleave', () => set(false));
+  addEventListener('blur', () => set(false));
 }

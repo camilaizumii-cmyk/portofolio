@@ -140,7 +140,7 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
   .header:has(.nav)~#app{margin-top:125px}
 }
 /* "View" circle over projects */
-@media (hover:hover) and (pointer:fine){.work,.work *{cursor:none}}
+.viewing,.viewing *{cursor:none!important}
 .view{position:fixed;top:0;left:0;z-index:100;width:0;height:0;pointer-events:none}
 .view span{position:absolute;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;translate:-50% -50%;scale:.4;opacity:0;transition:scale .45s cubic-bezier(.22,1,.36,1),opacity .2s}
 .view.on span{scale:1;opacity:1}
