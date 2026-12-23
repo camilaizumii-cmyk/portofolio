@@ -124,3 +124,8 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 .intro{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-start}
 .ghost{visibility:hidden}
 .ghost.menu{width:calc(22px + 60px + 25px);margin:0 calc(-1 * var(--pad)) 0 -7px}
+/* They also fade as they leave, driven by the scroll position (no timer) */
+@supports (animation-timeline:scroll()){
+  .intro{animation:fade-away linear both;animation-timeline:scroll(root);animation-range:0px 60px}
+}
+@keyframes fade-away{to{opacity:0}}
