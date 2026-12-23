@@ -1,0 +1,120 @@
+{
+  "projetos": [
+    {
+      "titulo": "Amazônia",
+      "slug": "amazonia",
+      "visivel": true,
+      "capa": "",
+      "capa_case": "",
+      "cor": "#ff2b2b",
+      "cliente": "FutureBrand SP",
+      "descricao": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "premios": [
+        {
+          "titulo": "Cannes Lions 2026",
+          "detalhe": "3x Silver\n8x Shortlisted"
+        }
+      ],
+      "papel": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "equipe": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "midia": [
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "1472:497",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "metade",
+          "proporcao": "732:605",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "metade",
+          "proporcao": "732:605",
+          "descricao": ""
+        },
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        }
+      ],
+      "link_projeto": "",
+      "link_repositorio": ""
+    },
+    {
+      "titulo": "Banco da Amazônia",
+      "slug": "banco-da-amazonia",
+      "visivel": true,
+      "capa": "",
+      "capa_case": "",
+      "cor": "#8b935c",
+      "cliente": "",
+      "descricao": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "premios": [],
+      "papel": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "equipe": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "midia": [
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        }
+      ],
+      "link_projeto": "",
+      "link_repositorio": ""
+    },
+    {
+      "titulo": "Gupy",
+      "slug": "gupy",
+      "visivel": true,
+      "capa": "",
+      "capa_case": "",
+      "cor": "#1d33f2",
+      "cliente": "",
+      "descricao": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "premios": [],
+      "papel": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "equipe": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "midia": [
+        {
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        }
+      ],
+      "link_projeto": "",
+      "link_repositorio": ""
+    }
+  ]
+}

@@ -13,12 +13,37 @@ const media = (path, alt = '', eager = false, sound = false) => !path ? '' : isV
   : `<img src="${src(path)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 // YouTube / Vimeo link -> player URL
 const embed = url => {
-  const yt = String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  const yt = String(url || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
   if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
   const vm = String(url || '').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
-  return vm ? `https://player.vimeo.com/video/${vm[1]}${vm[2] ? '?h=' + vm[2] : ''}` : '';
+  const hash = vm && (vm[2] || String(url).match(/[?&]h=(\w+)/)?.[1]);
+  return vm ? `https://player.vimeo.com/video/${vm[1]}${hash ? '?h=' + hash : ''}` : '';
 };
-const projects = () => (data.projects || []).filter(p => p.visible !== false);
+const projects = () => data.projects;
+
+// projetos.json is edited by hand, so every field is optional and may have the wrong type.
+const text = v => typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
+const list = v => Array.isArray(v) ? v.filter(Boolean) : [];
+const WIDTHS = { metade: 2, terco: 3 };
+function normalize(raw) {
+  const seen = new Set();
+  return list(raw?.projetos).filter(p => typeof p === 'object' && p.visivel !== false).map((p, i) => {
+    const title = text(p.titulo) || `Projeto ${i + 1}`;
+    const base = (text(p.slug) || title).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'projeto';
+    let slug = base, n = 2;
+    while (seen.has(slug)) slug = `${base}-${n++}`;
+    seen.add(slug);
+    const midia = list(p.midia).map(m => typeof m === 'string' ? { url: m } : m);
+    const file = midia.map(m => text(m.url)).find(u => u && !embed(u));
+    return {
+      title, slug, color: text(p.cor), client: text(p.cliente), description: text(p.descricao),
+      cover: text(p.capa) || file || '', caseCover: text(p.capa_case), midia,
+      recognition: list(p.premios).map(r => ({ title: text(r.titulo), detail: text(r.detalhe) })).filter(r => r.title || r.detail),
+      role: text(p.papel), team: text(p.equipe),
+      links: [['Ver projeto', safeUrl(text(p.link_projeto))], ['Repositório', safeUrl(text(p.link_repositorio))]].filter(l => l[1])
+    };
+  });
+}
 const arrow = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1.5M7 1.5 1.5 7 7 12.5"/></svg>';
 
 function renderHeader(project) {
@@ -45,7 +70,7 @@ const row = (label, body) => `<div class="row reveal"><h3>${label}</h3><div>${bo
 function home() {
   const a = data.about;
   return `
-  <section class="section" id="work"><h2>Selected Works</h2><div class="works">
+  <section class="section" id="work"><h2>Selected Works</h2>${projectsFailed ? '<p class="muted">Projects could not be loaded (check projetos.json).</p>' : ''}<div class="works">
     ${projects().map((p, i) => `<a class="work reveal" style="--d:${(i % 2) * 80}ms" href="#/work/${esc(p.slug)}" data-slug="${esc(p.slug)}">
       <div class="media" style="background:${esc(p.color || '')}">${media(p.cover, p.title, i < 2)}</div><span>${esc(p.title)}</span></a>`).join('')}
   </div></section>
@@ -72,27 +97,31 @@ function home() {
 }
 
 function casePage(p) {
-  const block = (b, i) => {
-    const natural = b.ratio === 'auto';
-    const [w, h] = String(b.ratio || '16:9').split(':').map(Number);
-    const item = (m, hero) => {
-      const player = embed(!m && b.layout === 'full' ? b.link : '');
-      const fit = natural && m && !player;
-      const style = `style="${fit ? '' : `aspect-ratio:${w || 16}/${h || 9};`}background:${esc(p.color || '')}"`;
-      const inside = player
-        ? `<iframe src="${esc(player)}" title="${esc(b.alt || p.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
-        : media(m, b.alt || p.title, hero, b.sound);
-      return `<div class="media${fit ? ' natural' : ''}${hero ? ' hero' : ' reveal'}" ${style}>${inside}</div>`;
-    };
-    if (b.layout === 'pair') return `<div class="pair">${item(b.media)}${item(b.media2)}</div>`;
-    if (b.layout === 'trio') return `<div class="trio">${item(b.media)}${item(b.media2)}${item(b.media3)}</div>`;
-    // An empty first block reuses the case cover (or the home cover), so a case is never blank.
-    return item(b.media || (i === 0 && !b.link ? p.caseCover || p.cover : ''), i === 0);
+  const item = (m, hero) => {
+    const url = text(m.url), player = embed(url), alt = text(m.descricao) || p.title;
+    const fit = m.proporcao === 'auto' && url && !player;
+    const [w, h] = String(m.proporcao || '16:9').split(':').map(Number);
+    const style = `style="${fit ? '' : `aspect-ratio:${w || 16}/${h || 9};`}background:${esc(p.color)}"`;
+    const inside = player
+      ? `<iframe src="${esc(player)}" title="${esc(alt)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+      : media(url, alt, hero, m.som === true);
+    return `<div class="media${fit ? ' natural' : ''}${hero ? ' hero' : ' reveal'}" ${style}>${inside}</div>`;
   };
-  const blocks = [...(p.blocks || [])];
-  // A case cover gets its own block unless the first block is an empty one waiting for it.
-  const first = blocks[0];
-  if (p.caseCover && !(first && first.layout === 'full' && !first.media && !first.link)) blocks.unshift({ layout: 'full', ratio: '16:9' });
+  const items = [...p.midia];
+  if (p.caseCover) items.unshift({ url: p.caseCover });
+  // An empty first item reuses the cover, so a case never opens blank.
+  else if (items[0] && !text(items[0].url)) items[0] = { ...items[0], url: p.cover };
+  // Consecutive "metade" or "terco" items share a row.
+  const rows = [];
+  items.forEach((m, i) => {
+    const size = WIDTHS[m.largura] || 1, last = rows[rows.length - 1];
+    const html = item(m, i === 0);
+    if (last && last.size === size && size > 1 && last.items.length < size) last.items.push(html);
+    else rows.push({ size, items: [html] });
+  });
+  const gallery = rows.map(r => r.size === 1 ? r.items[0] : `<div class="${r.size === 2 ? 'pair' : 'trio'}">${r.items.join('')}</div>`).join('');
+  const links = p.links.length ? `<div class="row reveal"><h2>Links</h2><div class="links">${p.links.map(([l, u]) =>
+    `<a class="link" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>` : '';
   const rec = p.recognition?.length ? `<div class="row"><h2>Recognition</h2>${entries(p.recognition)}</div>` : '';
   const foot = [['My role', p.role], ['Team', p.team]].filter(x => x[1])
     .map(([l, t]) => `<div class="row reveal"><h2>${l}</h2><p class="pre narrow">${esc(t)}</p></div>`).join('');
@@ -101,8 +130,8 @@ function casePage(p) {
       <div class="row"><div><h1>${esc(p.title)}</h1><p class="muted">${esc(p.client)}</p></div><p class="pre narrow">${esc(p.description)}</p></div>
       ${rec}
     </div>
-    <div class="blocks">${blocks.map(block).join('')}</div>
-    ${foot ? `<div class="rows">${foot}</div>` : ''}
+    ${gallery ? `<div class="blocks">${gallery}</div>` : ''}
+    ${foot || links ? `<div class="rows">${foot}${links}</div>` : ''}
   </article>`;
 }
 
@@ -211,10 +240,14 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener('resize', spy);
 
 history.scrollRestoration = 'manual';
-fetch('content/site.json', { cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(json => {
-    data = json;
+const load = path => fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
+let projectsFailed = false;
+Promise.all([
+  load('content/site.json'),
+  // A typo in projetos.json must not take down the rest of the site.
+  load('./projetos.json').catch(err => { console.error(err); projectsFailed = true; return {}; })
+]).then(([site, raw]) => {
+    data = { ...site, projects: normalize(raw) };
     document.querySelector('meta[name=description]').content = data.site.seoDescription || '';
     route();
     addEventListener('hashchange', route);

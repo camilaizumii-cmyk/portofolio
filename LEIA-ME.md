@@ -18,15 +18,35 @@ Na pasta do projeto: `python3 -m http.server 8000` e abra http://localhost:8000
 3. Conecte o repositório a um host estático (Netlify, Cloudflare Pages, Vercel ou GitHub Pages).
 4. Abra `seusite/admin/`, clique em "Sign In with Token" e siga o link para gerar o token.
 
-## Como colocar conteúdo (no painel)
-- **Projeto:** Conteúdo > Portfolio > Projetos. Preencha título, endereço, capa e textos. Arraste para reordenar.
-- **Capas:** "Capa na Home" e "Capa dentro do case" aceitam imagem, GIF ou vídeo.
-- **Galeria:** adicione blocos (largura total, dupla ou trio) e escolha a proporção. "Original" não corta a mídia.
-- **Playground:** adicione peças; marque "proporção original" para não cortar.
-- **Retrato e links:** em About.
-- Clique em **Save** ao terminar.
+## Como adicionar um projeto (projetos.json)
+No GitHub, abra `projetos.json`, clique no lápis, copie o bloco abaixo para depois do último projeto
+(com uma vírgula antes), edite e clique em "Commit changes".
 
-## Formatos
-- Imagens: JPG, PNG, WebP ou GIF. Procure ficar abaixo de 1 MB.
-- Vídeos: MP4 (H.264) funciona em qualquer navegador. Ficam mudos e em loop, a menos que marque "com som".
-- Vídeos ou GIFs pesados (acima de ~10 MB): converta GIF para MP4, ou use um link do Vimeo/YouTube num bloco.
+```json
+{
+  "titulo": "Nome do projeto",
+  "cliente": "Estúdio",
+  "cor": "#dddddd",
+  "capa": "assets/uploads/capa.jpg",
+  "descricao": "Texto do case.",
+  "premios": [{ "titulo": "Prêmio 2026", "detalhe": "1x Silver" }],
+  "papel": "O que você fez.",
+  "equipe": "Quem participou.",
+  "midia": [
+    { "url": "assets/uploads/imagem.jpg" },
+    { "url": "assets/uploads/animacao.gif", "largura": "metade" },
+    { "url": "assets/uploads/video.mp4", "largura": "metade" },
+    { "url": "https://vimeo.com/ID-DO-VIDEO" },
+    { "url": "https://www.youtube.com/watch?v=ID-DO-VIDEO" }
+  ],
+  "link_projeto": "",
+  "link_repositorio": ""
+}
+```
+
+- Só `titulo` é obrigatório. O que ficar vazio ou faltar não aparece.
+- `largura`: `inteira` (padrão), `metade` ou `terco`.
+- `proporcao`: `16:9` (padrão), `auto` (sem cortar), `1:1`, `4:5`, `9:16`.
+- `"som": true` mostra os controles e o áudio de um vídeo mp4/webm (sem isso ele toca mudo em loop).
+- Envie as mídias para `assets/uploads` (Add file > Upload files). Nomes sem espaço nem acento;
+  maiúsculas e minúsculas fazem diferença.

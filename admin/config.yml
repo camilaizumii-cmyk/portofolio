@@ -1,7 +1,6 @@
-# Troque SEU-USUARIO/portfolio pelo seu repositório no GitHub
 backend:
   name: github
-  repo: SEU-USUARIO/portfolio
+  repo: camilaizumii-cmyk/portofolio
   branch: main
 media_folder: assets/uploads
 public_folder: /assets/uploads
@@ -9,6 +8,130 @@ collections:
 - name: conteudo
   label: Conteúdo
   files:
+  - name: projetos
+    label: Projetos
+    file: projetos.json
+    format: json
+    fields:
+    - name: projetos
+      label: Projetos
+      label_singular: Projeto
+      widget: list
+      summary: '{{fields.titulo}}'
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+        required: true
+      - name: slug
+        label: Endereço (ex. minha-marca)
+        widget: string
+        required: false
+      - name: visivel
+        label: Visível
+        widget: boolean
+        required: false
+        default: true
+      - name: capa
+        label: Capa na Home
+        widget: file
+        required: false
+      - name: capa_case
+        label: Capa dentro do case
+        widget: file
+        required: false
+      - name: cor
+        label: Cor de fundo
+        widget: color
+        required: false
+      - name: cliente
+        label: Cliente
+        widget: string
+        required: false
+      - name: descricao
+        label: Descrição
+        widget: text
+        required: false
+      - name: premios
+        label: Prêmios
+        widget: list
+        required: false
+        fields:
+        - name: titulo
+          label: Título
+          widget: string
+          required: false
+        - name: detalhe
+          label: Detalhes
+          widget: text
+          required: false
+      - name: papel
+        label: Meu papel
+        widget: text
+        required: false
+      - name: equipe
+        label: Equipe
+        widget: text
+        required: false
+      - name: midia
+        label: Mídias
+        widget: list
+        required: false
+        fields:
+        - name: url
+          label: Arquivo ou link de vídeo
+          widget: file
+          required: false
+          choose_url: true
+        - name: largura
+          label: Largura
+          widget: select
+          required: false
+          default: inteira
+          options:
+          - label: Inteira
+            value: inteira
+          - label: Metade
+            value: metade
+          - label: Um terço
+            value: terco
+        - name: proporcao
+          label: Proporção
+          widget: select
+          required: false
+          default: '16:9'
+          options:
+          - label: 16x9
+            value: '16:9'
+          - label: Original
+            value: auto
+          - label: Quadrado
+            value: '1:1'
+          - label: 4x5
+            value: '4:5'
+          - label: 9x16
+            value: '9:16'
+          - label: Panorâmico
+            value: 1472:497
+          - label: Alto
+            value: 732:605
+        - name: descricao
+          label: Descrição da imagem
+          widget: string
+          required: false
+        - name: som
+          label: Vídeo com som
+          widget: boolean
+          required: false
+          default: false
+      - name: link_projeto
+        label: Link do projeto
+        widget: string
+        required: false
+      - name: link_repositorio
+        label: Link do repositório
+        widget: string
+        required: false
   - name: site
     label: Portfolio
     file: content/site.json
@@ -27,122 +150,6 @@ collections:
         widget: text
       - name: seoDescription
         label: Descrição para o Google
-        widget: text
-        required: false
-    - name: projects
-      label: Projetos (arraste para reordenar)
-      label_singular: Projeto
-      widget: list
-      summary: '{{fields.title}}'
-      fields:
-      - name: title
-        label: Título
-      - name: slug
-        label: Endereço (ex. minha-marca)
-        pattern:
-        - ^[a-z0-9-]+$
-        - Use só letras minúsculas, números e hífen
-      - name: visible
-        label: Visível no site
-        widget: boolean
-        default: true
-      - name: cover
-        label: Capa na Home (imagem, GIF ou vídeo, 16x9)
-        widget: file
-        required: false
-      - name: caseCover
-        label: Capa dentro do case (imagem, GIF ou vídeo; vazio = usa a da Home)
-        widget: file
-        required: false
-      - name: color
-        label: Cor de fundo enquanto carrega
-        widget: color
-        required: false
-      - name: client
-        label: Cliente ou estúdio
-        required: false
-      - name: description
-        label: Descrição
-        widget: text
-        required: false
-      - name: recognition
-        label: Prêmios
-        widget: list
-        required: false
-        summary: '{{fields.title}}'
-        fields:
-        - name: title
-          label: Título
-        - name: detail
-          label: Detalhes (um por linha)
-          widget: text
-          required: false
-      - name: blocks
-        label: Galeria do case
-        label_singular: Bloco
-        widget: list
-        required: false
-        summary: '{{fields.layout}} {{fields.ratio}}'
-        fields:
-        - name: layout
-          label: Layout
-          widget: select
-          default: full
-          options:
-          - label: Largura total
-            value: full
-          - label: Duas lado a lado
-            value: pair
-          - label: Três lado a lado
-            value: trio
-        - name: ratio
-          label: Proporção
-          widget: select
-          default: '16:9'
-          options:
-          - label: 16x9
-            value: '16:9'
-          - label: Panorâmico
-            value: 1472:497
-          - label: Alto (para duplas)
-            value: 732:605
-          - label: Original (sem cortar)
-            value: auto
-          - label: Quadrado
-            value: '1:1'
-          - label: Vertical 4x5
-            value: '4:5'
-          - label: Vertical 9x16
-            value: '9:16'
-        - name: media
-          label: Imagem, GIF ou vídeo
-          widget: file
-          required: false
-        - name: media2
-          label: Segunda mídia (duplas e trios)
-          widget: file
-          required: false
-        - name: media3
-          label: Terceira mídia (só trios)
-          widget: file
-          required: false
-        - name: link
-          label: Link do YouTube ou Vimeo (só largura total, deixe a mídia vazia)
-          required: false
-        - name: sound
-          label: Vídeo com som e controles
-          widget: boolean
-          default: false
-          required: false
-        - name: alt
-          label: Descrição da imagem (acessibilidade)
-          required: false
-      - name: role
-        label: Meu papel
-        widget: text
-        required: false
-      - name: team
-        label: Equipe
         widget: text
         required: false
     - name: playground
