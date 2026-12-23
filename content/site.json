@@ -1,0 +1,215 @@
+{
+  "site": {
+    "name": "Camila Izumi",
+    "email": "camilaizumii@gmail.com",
+    "bio": "Brazilian multidisciplinary designer based in São Paulo,\nworking across brand and interactive experiences.\nCurrently at FutureBrand SP.",
+    "seoDescription": "Portfolio of Camila Izumi, multidisciplinary designer based in São Paulo."
+  },
+  "projects": [
+    {
+      "title": "Amazônia",
+      "slug": "amazonia",
+      "visible": true,
+      "cover": "",
+      "color": "#ff2b2b",
+      "client": "FutureBrand SP",
+      "description": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "recognition": [
+        {
+          "title": "Cannes Lions 2026",
+          "detail": "3x Silver\n8x Shortlisted"
+        }
+      ],
+      "blocks": [
+        {
+          "layout": "full",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        },
+        {
+          "layout": "pair",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        },
+        {
+          "layout": "full",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        },
+        {
+          "layout": "full",
+          "ratio": "1472:497",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        },
+        {
+          "layout": "pair",
+          "ratio": "732:605",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        },
+        {
+          "layout": "full",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        }
+      ],
+      "role": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "team": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce."
+    },
+    {
+      "title": "Banco da Amazônia",
+      "slug": "banco-da-amazonia",
+      "visible": true,
+      "cover": "",
+      "color": "#8b935c",
+      "client": "",
+      "description": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "recognition": [],
+      "blocks": [
+        {
+          "layout": "full",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        }
+      ],
+      "role": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "team": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce."
+    },
+    {
+      "title": "Gupy",
+      "slug": "gupy",
+      "visible": true,
+      "cover": "",
+      "color": "#1d33f2",
+      "client": "",
+      "description": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
+      "recognition": [],
+      "blocks": [
+        {
+          "layout": "full",
+          "ratio": "16:9",
+          "media": "",
+          "media2": "",
+          "alt": ""
+        }
+      ],
+      "role": "Contributed to the visual research on the rivers and supported the development of the case study videos.",
+      "team": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce."
+    }
+  ],
+  "playground": [
+    {
+      "media": "",
+      "height": 386,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 311,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 454,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 284,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 311,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 419,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 358,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 419,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 355,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 169,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 243,
+      "alt": ""
+    },
+    {
+      "media": "",
+      "height": 323,
+      "alt": ""
+    }
+  ],
+  "about": {
+    "portrait": "",
+    "who": "I'm a 22-year-old multidisciplinary designer from São Paulo.\nMy work centers on branding and interactive experiences,\npowered by motion, 3D, and creative coding.\n\nLet's talk? Catch me in the smoking area, or just hit me up.",
+    "recognition": [
+      {
+        "title": "D&AD New Blood Awards 2026",
+        "detail": "1x Wood Pencil"
+      },
+      {
+        "title": "Cannes Lions 2026 (FutureBrand SP)",
+        "detail": "3x Silver\n8x Shortlisted"
+      }
+    ],
+    "experience": [
+      {
+        "title": "FutureBrand SP",
+        "detail": "Brand Designer 2026 - Present\nDesign Intern 2025 - 2026"
+      }
+    ],
+    "education": [
+      {
+        "title": "Pontifícia Universidade Católica de São Paulo (PUC-SP)",
+        "detail": "Bachelor in Interaction Design 2023-2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/camilaizumi"
+      },
+      {
+        "label": "Behance",
+        "url": "https://www.behance.net/camilaizumi"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/camilaizumi/"
+      }
+    ]
+  }
+}

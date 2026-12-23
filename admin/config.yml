@@ -1,0 +1,228 @@
+# Troque SEU-USUARIO/portfolio pelo seu repositório no GitHub
+backend:
+  name: github
+  repo: SEU-USUARIO/portfolio
+  branch: main
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+- name: conteudo
+  label: Conteúdo
+  files:
+  - name: site
+    label: Portfolio
+    file: content/site.json
+    format: json
+    fields:
+    - name: site
+      label: Geral
+      widget: object
+      fields:
+      - name: name
+        label: Nome
+      - name: email
+        label: E-mail
+      - name: bio
+        label: Bio do topo
+        widget: text
+      - name: seoDescription
+        label: Descrição para o Google
+        widget: text
+        required: false
+    - name: projects
+      label: Projetos (arraste para reordenar)
+      label_singular: Projeto
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Título
+      - name: slug
+        label: Endereço (ex. minha-marca)
+        pattern:
+        - ^[a-z0-9-]+$
+        - Use só letras minúsculas, números e hífen
+      - name: visible
+        label: Visível no site
+        widget: boolean
+        default: true
+      - name: cover
+        label: Capa na Home (imagem, GIF ou vídeo, 16x9)
+        widget: file
+        required: false
+      - name: caseCover
+        label: Capa dentro do case (imagem, GIF ou vídeo; vazio = usa a da Home)
+        widget: file
+        required: false
+      - name: color
+        label: Cor de fundo enquanto carrega
+        widget: color
+        required: false
+      - name: client
+        label: Cliente ou estúdio
+        required: false
+      - name: description
+        label: Descrição
+        widget: text
+        required: false
+      - name: recognition
+        label: Prêmios
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+        - name: title
+          label: Título
+        - name: detail
+          label: Detalhes (um por linha)
+          widget: text
+          required: false
+      - name: blocks
+        label: Galeria do case
+        label_singular: Bloco
+        widget: list
+        required: false
+        summary: '{{fields.layout}} {{fields.ratio}}'
+        fields:
+        - name: layout
+          label: Layout
+          widget: select
+          default: full
+          options:
+          - label: Largura total
+            value: full
+          - label: Duas lado a lado
+            value: pair
+          - label: Três lado a lado
+            value: trio
+        - name: ratio
+          label: Proporção
+          widget: select
+          default: '16:9'
+          options:
+          - label: 16x9
+            value: '16:9'
+          - label: Panorâmico
+            value: 1472:497
+          - label: Alto (para duplas)
+            value: 732:605
+          - label: Original (sem cortar)
+            value: auto
+          - label: Quadrado
+            value: '1:1'
+          - label: Vertical 4x5
+            value: '4:5'
+          - label: Vertical 9x16
+            value: '9:16'
+        - name: media
+          label: Imagem, GIF ou vídeo
+          widget: file
+          required: false
+        - name: media2
+          label: Segunda mídia (duplas e trios)
+          widget: file
+          required: false
+        - name: media3
+          label: Terceira mídia (só trios)
+          widget: file
+          required: false
+        - name: link
+          label: Link do YouTube ou Vimeo (só largura total, deixe a mídia vazia)
+          required: false
+        - name: sound
+          label: Vídeo com som e controles
+          widget: boolean
+          default: false
+          required: false
+        - name: alt
+          label: Descrição da imagem (acessibilidade)
+          required: false
+      - name: role
+        label: Meu papel
+        widget: text
+        required: false
+      - name: team
+        label: Equipe
+        widget: text
+        required: false
+    - name: playground
+      label: Playground (arraste para reordenar)
+      label_singular: Peça
+      widget: list
+      summary: '{{fields.alt}} {{fields.media}}'
+      fields:
+      - name: media
+        label: Imagem, GIF ou vídeo
+        widget: file
+        required: false
+      - name: original
+        label: Usar a proporção original (ignora a altura)
+        widget: boolean
+        default: false
+        required: false
+      - name: height
+        label: Altura em relação a 362 de largura
+        widget: number
+        value_type: int
+        min: 100
+        max: 900
+        default: 362
+      - name: alt
+        label: Descrição
+        required: false
+    - name: about
+      label: About
+      widget: object
+      fields:
+      - name: portrait
+        label: Retrato (113x150)
+        widget: image
+        required: false
+      - name: who
+        label: Who I am
+        widget: text
+      - name: recognition
+        label: Prêmios
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+        - name: title
+          label: Título
+        - name: detail
+          label: Detalhes (um por linha)
+          widget: text
+          required: false
+      - name: experience
+        label: Experiência
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+        - name: title
+          label: Título
+        - name: detail
+          label: Detalhes (um por linha)
+          widget: text
+          required: false
+      - name: education
+        label: Formação
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+        - name: title
+          label: Título
+        - name: detail
+          label: Detalhes (um por linha)
+          widget: text
+          required: false
+      - name: links
+        label: Links
+        widget: list
+        fields:
+        - name: label
+          label: Nome
+        - name: url
+          label: URL (https://...)
+          required: false

@@ -1,0 +1,121 @@
+@font-face{font-family:"InterPF";src:url(../assets/fonts/Inter-Medium.otf) format("opentype");font-weight:500;font-display:swap}
+:root{--ink:#000;--muted:#bbb;--line:#e5e5e5;--box:#d9d9d9;--pad:20px;--gap:8px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;scrollbar-gutter:stable}
+body{background:#fff;color:var(--ink);font:500 12px/15px "InterPF",Inter,system-ui,sans-serif;letter-spacing:-.04em;padding:var(--pad) var(--pad) 150px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+main:focus{outline:0}
+.muted{color:var(--muted)}
+.pre{white-space:pre-line}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--pad);top:4px;z-index:20}
+
+/* Header. After scrolling (.compact) only name + menu stay, on white boxes (Figma "Home" 1512x225) */
+.header{position:sticky;top:var(--pad);z-index:10;display:flex;justify-content:space-between;align-items:flex-start;view-transition-name:header;pointer-events:none}
+.header a,.header button{pointer-events:auto}
+.name,.nav,.pager{background:#fff;padding:5px;margin:-5px;transition:transform .55s var(--ease)}
+.nav,.pager{padding:7px;margin:-7px}
+.compact .nav{transform:translateX(calc(var(--shift,-7px) + var(--pad)))}
+.bio,.email{transition:opacity .3s,visibility .3s}
+.compact .bio,.compact .email{opacity:0;visibility:hidden}
+/* Home, scrolled: name leaves and the menu becomes a tab flush with the screen edge */
+.name{transition:transform .55s var(--ease),opacity .3s,visibility .3s}
+.compact:has(.nav) .name{opacity:0;visibility:hidden}
+.compact .nav{padding-right:25px;margin-right:-25px}
+.bio{white-space:pre-line}
+.nav{display:flex;position:relative;padding-left:22px}
+.nav ul{list-style:none;display:flex;flex-direction:column}
+.nav a{display:block;color:var(--muted);transition:color .3s}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.dot{position:absolute;left:12px;top:12px;width:5px;height:5px;border-radius:50%;background:#ff5e00;transition:transform .5s var(--ease)}
+.link{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-size:0 1px;background-position:0 100%;transition:background-size .45s var(--ease),color .3s}
+a.link:hover,button:hover>.link,button:focus-visible>.link,.link:focus-visible{background-size:100% 1px}
+.pager{display:flex;gap:32px}
+.pager a{display:flex;align-items:center;gap:4px;height:15px}
+.pager svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:1.75;transition:transform .45s var(--ease)}
+.pager .next svg{transform:scaleX(-1)}
+.pager .prev:hover svg{transform:translateX(-4px)}
+.pager .next:hover svg{transform:translateX(4px) scaleX(-1)}
+
+#app{margin-top:150px}
+.section{padding-top:20px;scroll-margin-top:60px}
+.section+.section{margin-top:150px}
+.section>h2{margin-bottom:20px}
+
+.media{position:relative;overflow:hidden;background:var(--box)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),opacity .6s}
+.media img:not(.loaded){opacity:0}
+
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--gap)}
+.work .media{aspect-ratio:16/9}
+.work span{display:block;margin-top:6px;transition:transform .45s var(--ease)}
+.work:hover .media img,.work:hover .media video{transform:scale(1.03)}
+.work:hover span{transform:translateX(4px)}
+
+.playground{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start}
+.playground .media{width:100%;display:block;border:0}
+.playground button.media{cursor:zoom-in}
+.playground button:hover img,.playground button:hover video{transform:scale(1.03)}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows>.row+.row{border-top:1px solid var(--line);padding-top:24px;margin-top:-1px}
+.portrait{width:113px;height:150px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.who{max-width:330px}
+.links{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+
+.case{display:flex;flex-direction:column;gap:50px}
+.case h1{font-size:24px;line-height:29px}
+.narrow{max-width:378px}
+.blocks{display:flex;flex-direction:column;gap:var(--gap)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+.lightbox{border:0;padding:56px var(--pad) var(--pad);width:100%;height:100%;max-width:100%;max-height:100%;background:#fff;opacity:0;transition:opacity .35s,display .35s allow-discrete,overlay .35s allow-discrete}
+.lightbox[open]{opacity:1}
+@starting-style{.lightbox[open]{opacity:0}}
+.lightbox button{position:absolute;top:var(--pad);right:var(--pad)}
+.lightbox div{height:100%;display:grid;place-items:center;min-height:0}
+.lightbox img,.lightbox video{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain}
+
+::view-transition-old(root){animation:fade-out .25s ease both}
+::view-transition-new(root){animation:fade-in .5s var(--ease) both}
+::view-transition-group(hero){animation-duration:.7s;animation-timing-function:var(--ease)}
+::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover}
+@keyframes fade-out{to{opacity:0}}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}}
+
+@media (max-width:900px){
+  .bio{display:none}
+  .playground{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--pad:16px}
+  #app{margin-top:80px}
+  .section+.section{margin-top:80px}
+  .header .email{display:none}
+  .nav a{min-height:15px}
+  .works,.row,.pair{grid-template-columns:minmax(0,1fr)}
+  .rows>.row{gap:12px}
+  .pager{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+.blank{visibility:hidden}
+.email{text-align:right;white-space:nowrap}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.media.natural>img,.media.natural>video{position:static;display:block;height:auto}
+.playground button.media{text-align:left}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}}
+/* Scrolled: text sits 8px inside the image edges */
+.name,.pager{padding:5px 8px;margin:-5px -8px}
+.compact .name{transform:translateX(8px)}
+.compact .pager{transform:translateX(-8px)}
