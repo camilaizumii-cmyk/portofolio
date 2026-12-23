@@ -165,7 +165,12 @@ img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webk
 .player:fullscreen{background:#000}
 .player:fullscreen video{position:absolute;height:100%;object-fit:contain}
 @container (max-width:520px){.player-time{display:none}}
-@container (max-width:340px){.player-bar [data-do="full"]{display:none}}
+/* Phones: only Play, Mute and Full screen */
+@media (max-width:640px),(hover:none) and (max-height:500px){.player-bar input,.player-bar .player-time{display:none}}
+.player-open{overflow:hidden}
+.media .player.maximized,.media.natural>.player.maximized{position:fixed;inset:0;z-index:300;background:#000}
+.media.natural>.player.maximized video{position:absolute;inset:0;height:100%;object-fit:contain}
+.player.maximized .player-bar{bottom:calc(12px + env(safe-area-inset-bottom))}
 /* Video stills: on top of the player, fading away once it runs */
 .media img.poster{z-index:1;pointer-events:none;transition:transform 1.1s var(--ease),opacity .25s}
 .media iframe.live+img.poster{opacity:0}

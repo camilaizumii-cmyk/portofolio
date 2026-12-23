@@ -132,7 +132,17 @@ function control(box) {
     ? el.play().catch(() => { setMuted(true); el.play().catch(() => {}); })
     : api().then(p => p.play().catch(() => { setMuted(true); return p.play(); })).catch(() => {});
   box.pause = () => { if (playing) file ? el.pause() : api().then(p => p.pause()).catch(() => {}); };
-  full.hidden = !box.requestFullscreen; // iPhone cannot make a whole box full screen
+  const maximize = on => {
+    box.classList.toggle('maximized', on);
+    document.documentElement.classList.toggle('player-open', on);
+    full.textContent = on ? 'Close' : 'Full screen';
+  };
+  const toggleFull = () => {
+    if (!box.requestFullscreen) return maximize(!box.classList.contains('maximized'));
+    document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
+  };
+  box.addEventListener('fullscreenchange', () => full.textContent = document.fullscreenElement === box ? 'Close' : 'Full screen');
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('maximized')) { e.stopPropagation(); maximize(false); } });
   box.addEventListener('click', e => {
     const action = e.target.closest('[data-do]')?.dataset.do;
     if (action === 'toggle') {
@@ -140,7 +150,7 @@ function control(box) {
       setTimeout(() => el.classList.add('live'), 1500);
     }
     if (action === 'mute') setMuted(!muted);
-    if (action === 'full') document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
+    if (action === 'full') toggleFull();
   });
   range.addEventListener('input', () => {
     time = range.value / 1000 * duration;
@@ -301,11 +311,14 @@ function hydrate() {
     f.addEventListener('load', () => setTimeout(() => f.dataset.on === '1' && f.classList.add('live'), 3000), { once: true });
     sync(f);
   }), { rootMargin: '700px 0px' });
-  app.querySelectorAll('iframe[data-auto]').forEach(f => { f.dataset.on = ''; ahead.observe(f); films.observe(f); });
-  if (!reduced.matches) app.querySelectorAll('video[loop]').forEach(v => { v.dataset.on = ''; films.observe(v); });
+  app.querySelectorAll('iframe[data-auto]').forEach(f => { f.dataset.on ??= ''; if (!f.src) ahead.observe(f); films.observe(f); });
+  if (!reduced.matches) app.querySelectorAll('video[loop]').forEach(v => { v.dataset.on ??= ''; films.observe(v); });
   players?.disconnect();
   players = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
-  app.querySelectorAll('.player').forEach(box => { control(box); players.observe(box); });
+  app.querySelectorAll('.player').forEach(box => {
+    if (!box.pause) control(box);
+    players.observe(box);
+  });
   // Videos download nothing until they are close to the screen.
   loader?.disconnect();
   loader = new IntersectionObserver(list => list.forEach(e => {
@@ -336,6 +349,9 @@ function spy() {
   header.querySelector('.dot').style.transform = `translateY(${index * 15}px)`;
 }
 
+// The home page is built once and then only hidden, so its videos and images don't load again.
+const view = () => app.appendChild(document.createElement('div'));
+let homeView, caseView;
 function route() {
   const slug = location.hash.match(/^#\/work\/(.+)$/)?.[1];
   const project = slug && projects().find(p => p.slug === decodeURIComponent(slug));
@@ -346,12 +362,16 @@ function route() {
 
   // The cover that was clicked (or that we return to) morphs into the case hero.
   const name = el => el && (el.style.viewTransitionName = 'hero');
-  const card = s => app.querySelector(`.work[data-slug="${CSS.escape(s)}"] .media`);
+  const card = s => homeView?.querySelector(`.work[data-slug="${CSS.escape(s)}"] .media`);
   if (from === '' && current) name(card(current));
 
   const update = () => {
     renderHeader(project);
-    app.innerHTML = project ? casePage(project) : home();
+    caseView ||= view();
+    if (!project && !homeView) { homeView = view(); homeView.innerHTML = home(); }
+    if (homeView) homeView.hidden = !!project;
+    document.documentElement.classList.remove('player-open');
+    caseView.innerHTML = project ? casePage(project) : '';
     document.title = project ? `${project.title} — ${data.site.name}` : data.site.name;
     hydrate();
     requestAnimationFrame(spy);
