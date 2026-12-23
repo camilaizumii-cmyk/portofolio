@@ -312,7 +312,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // The lightbox sits above everything and embeds swallow the mouse: both keep the system cursor.
     dot.classList.toggle('on', seen && !!el && !el.closest('iframe, dialog'));
     dot.classList.toggle('view', !!el?.closest('.work'));
-    dot.classList.toggle('link', !!el?.closest('a:not(.work), button'));
   };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
