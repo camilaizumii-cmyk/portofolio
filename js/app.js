@@ -1,5 +1,7 @@
 const app = document.getElementById('app');
 const header = document.getElementById('header');
+// Created if an older cached index.html doesn't have it yet.
+const intro = document.getElementById('intro') || header.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'intro', className: 'intro' }));
 const lightbox = document.getElementById('lightbox');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let data, homeScroll = 0, current = null, pendingSection = null, observer, ticking = false;
@@ -49,6 +51,7 @@ const arrow = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1.5M7 
 function renderHeader(project) {
   const { site } = data;
   const name = `<a class="name" href="#/" data-section="top">${esc(site.name)}</a>`;
+  intro.innerHTML = '';
   if (project) {
     const list = projects(), i = list.indexOf(project), n = list.length;
     const prev = list[(i - 1 + n) % n], next = list[(i + 1) % n];
@@ -57,11 +60,16 @@ function renderHeader(project) {
       <a class="next" href="#/work/${esc(next.slug)}" aria-label="Next: ${esc(next.title)}"><span>Next</span>${arrow}</a></nav>` : '');
     return;
   }
-  header.innerHTML = `${name}<p class="bio muted">${esc(site.bio)}</p>
-    <button type="button" class="email" data-copy="${esc(site.email)}" title="Copy email"><span class="link">${esc(site.email)}</span></button>
-    <nav class="nav" aria-label="Sections"><span class="dot" aria-hidden="true"></span><ul>
+  const nav = `<nav class="nav" aria-label="Sections"><span class="dot" aria-hidden="true"></span><ul>
       ${['work','playground','about'].map(s => `<li><a href="#/" data-section="${s}">${s[0].toUpperCase() + s.slice(1)}</a></li>`).join('')}
     </ul></nav>`;
+  header.innerHTML = name + nav;
+  // Bio and e-mail live outside the sticky header: they scroll away with the page instead of floating over images.
+  // The hidden name and menu only keep them in the same columns.
+  intro.innerHTML = `<span class="ghost" aria-hidden="true">${esc(site.name)}</span>
+    <p class="bio muted">${esc(site.bio)}</p>
+    <button type="button" class="email" data-copy="${esc(site.email)}" title="Copy email"><span class="link">${esc(site.email)}</span></button>
+    <span class="ghost menu" aria-hidden="true">Playground</span>`;
 }
 
 const entries = list => `<div class="stack">${(list || []).map(e => `<div><p>${esc(e.title)}</p><p class="pre muted">${esc(e.detail)}</p></div>`).join('')}</div>`;
