@@ -4,8 +4,8 @@
       "titulo": "Amazônia",
       "slug": "amazonia",
       "visivel": true,
-      "capa": "https://player.vimeo.com/video/1190210278",
-      "capa_case": "https://player.vimeo.com/video/1190210352",
+      "capa": "https://player.vimeo.com/video/1190210352",
+      "capa_case": "https://player.vimeo.com/video/1190210278",
       "cor": "#ff2b2b",
       "cliente": "FutureBrand SP",
       "descricao": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
@@ -19,12 +19,6 @@
       "equipe": "Initiative: Rotas Amazônicas Integradas (RAI), Embratur\nCreative Direction: FutureBrand São Paulo\nStrategy: FutureBrand São Paulo, RAI Rotas Amazônicas Integradas, Embratur\nDesign / Illustration: Cristo, Winny Tapajós, Malu Menezes, Beatriz Belo, Rogério Pedro\nTypeface: Igaratipo | FutureBrand, Aberta | Odir Abreu and Naipe Foundry\nUX/UI: FutureBrand São Paulo\nCopywriting: FutureBrand São Paulo\nMotion: FutureBrand São Paulo\nVideo Production: Marahu\nPhotography: Ori Junior, Bob Menezes, Charles Betito, Filipe Sizilio, Higor Prestes, Embratur Collection\nSoundtrack: Léo Chermont\nResearch: ASSOBIO",
       "midia": [
         {
-          "url": "https://player.vimeo.com/video/1190210278",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/source/86da0a248412111.69f0e2c921d22.gif",
           "largura": "inteira",
           "proporcao": "1920:538",
@@ -32,6 +26,12 @@
         },
         {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/6a2b2b248412111.69f0e2c920c0d.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1190210352",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
