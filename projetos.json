@@ -5,7 +5,7 @@
       "slug": "amazonia",
       "visivel": true,
       "capa": "https://player.vimeo.com/video/1190210278",
-      "capa_case": "https://player.vimeo.com/video/1190210278",
+      "capa_case": "https://player.vimeo.com/video/1190210352",
       "cor": "#ff2b2b",
       "cliente": "FutureBrand SP",
       "descricao": "One of the richest, most diverse and symbolic territories in the world, the Brazilian Legal Amazon now has, for the first time, its own official brand. Created through a partnership between RAI (Integrated Amazon Routes) and Embratur, the Amazon brand was developed to unlock the region’s business potential, spanning nine of Brazil’s 26 states, while strengthening it as a national and international tourism destination and giving greater visibility to its people and everything they produce.",
@@ -19,6 +19,12 @@
       "equipe": "Initiative: Rotas Amazônicas Integradas (RAI), Embratur\nCreative Direction: FutureBrand São Paulo\nStrategy: FutureBrand São Paulo, RAI Rotas Amazônicas Integradas, Embratur\nDesign / Illustration: Cristo, Winny Tapajós, Malu Menezes, Beatriz Belo, Rogério Pedro\nTypeface: Igaratipo | FutureBrand, Aberta | Odir Abreu and Naipe Foundry\nUX/UI: FutureBrand São Paulo\nCopywriting: FutureBrand São Paulo\nMotion: FutureBrand São Paulo\nVideo Production: Marahu\nPhotography: Ori Junior, Bob Menezes, Charles Betito, Filipe Sizilio, Higor Prestes, Embratur Collection\nSoundtrack: Léo Chermont\nResearch: ASSOBIO",
       "midia": [
         {
+          "url": "https://player.vimeo.com/video/1190210278",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/source/86da0a248412111.69f0e2c921d22.gif",
           "largura": "inteira",
           "proporcao": "1920:538",
@@ -26,12 +32,6 @@
         },
         {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/6a2b2b248412111.69f0e2c920c0d.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1190210352",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -85,12 +85,6 @@
           "descricao": ""
         },
         {
-          "url": "https://player.vimeo.com/video/1190210410",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1190214322",
           "largura": "inteira",
           "proporcao": "16:9",
@@ -109,19 +103,7 @@
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/8b9e4c248412111.69f0e2c91954f.png",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/83ad4f248412111.69f0e2c91cdf0.png",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/19857a248412111.69f0e2c91e4bf.png",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -151,67 +133,13 @@
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/82f186248412111.69f0e2c91b627.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/298ed5248412111.69f0e2c91de34.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1190210467",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/bdd31c248412111.69f0e2c923f67.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/7ab787248412111.69fceda578a0f.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/e20bc4248412111.69fceda5784e1.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/e1f7eb248412111.69fceda57a30a.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/fd613f248412111.69fceda57a98f.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1190210686",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0d736f248412111.69f0e2c91ef44.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/da7ea0248412111.69f0e2c922228.jpg",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -241,25 +169,7 @@
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/c4575c248412111.69fceda578f1e.jpg",
-          "largura": "inteira",
-          "proporcao": "2800:1337",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/9ff55d248412111.69fceda579468.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1190210502",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1190612756",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
