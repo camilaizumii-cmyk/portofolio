@@ -19,27 +19,9 @@
       "equipe": "Initiative: Rotas Amazônicas Integradas (RAI), Embratur\nCreative Direction: FutureBrand São Paulo\nStrategy: FutureBrand São Paulo, RAI Rotas Amazônicas Integradas, Embratur\nDesign / Illustration: Cristo, Winny Tapajós, Malu Menezes, Beatriz Belo, Rogério Pedro\nTypeface: Igaratipo | FutureBrand, Aberta | Odir Abreu and Naipe Foundry\nUX/UI: FutureBrand São Paulo\nCopywriting: FutureBrand São Paulo\nMotion: FutureBrand São Paulo\nVideo Production: Marahu\nPhotography: Ori Junior, Bob Menezes, Charles Betito, Filipe Sizilio, Higor Prestes, Embratur Collection\nSoundtrack: Léo Chermont\nResearch: ASSOBIO",
       "midia": [
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/45124b248412111.69fe535d24726.png",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1190210313",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/source/86da0a248412111.69f0e2c921d22.gif",
           "largura": "inteira",
           "proporcao": "1920:538",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ef22ff248412111.69f0e2c91c77d.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
           "descricao": ""
         },
         {
@@ -79,12 +61,6 @@
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ffe0c6248412111.69f0e2c91afb4.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/8540ff248412111.69f0e2c91d509.jpg",
           "largura": "inteira",
           "proporcao": "16:9",
@@ -99,7 +75,7 @@
         {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/source/b577b8248412111.69f0e2c91fe84.gif",
           "largura": "inteira",
-          "proporcao": "14:5",
+          "proporcao": "16:9",
           "descricao": ""
         },
         {
@@ -261,7 +237,7 @@
         {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/source/8ded70248412111.69fceda579e2a.gif",
           "largura": "inteira",
-          "proporcao": "14:5",
+          "proporcao": "16:9",
           "descricao": ""
         },
         {
