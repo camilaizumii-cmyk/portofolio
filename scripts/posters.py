@@ -30,6 +30,11 @@ for vid, secret in videos.items():
     except Exception as error:  # one unavailable video must not stop the others
         print('::warning::no still for', vid, error)
 
+for name in os.listdir(OUT):  # stills of videos that left the site are deleted
+    if name.endswith('.jpg') and name[:-4] not in videos:
+        os.remove(f'{OUT}/{name}')
+        print('removed', name)
+
 with open(f'{OUT}/index.json', 'w') as f:
     json.dump({v: f'{OUT}/{v}.jpg' for v in sorted(videos) if os.path.exists(f'{OUT}/{v}.jpg')}, f, indent=2)
     f.write('\n')
