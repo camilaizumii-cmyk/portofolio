@@ -153,8 +153,8 @@
       "titulo": "Gupy",
       "slug": "gupy",
       "visivel": true,
-      "capa": "",
-      "capa_case": "",
+      "capa": "https://player.vimeo.com/video/1104624327",
+      "capa_case": "https://player.vimeo.com/video/1104624327",
       "cor": "#1d33f2",
       "cliente": "FutureBrand SP",
       "descricao": "Gupy is the leading people management platform in Brazil. With over 3 million people hired in the past decade, more than 4,000 client companies, and the development of the country’s first artificial intelligence for recruitment and selection, Gupy was facing a scenario of low brand consistency and solidity, marked by five rebrandings in just three years. Additionally, the company was challenged to humanize the brand experience in a context where artificial intelligence tends to automate and depersonalize interactions.",
@@ -168,7 +168,181 @@
       "equipe": "Creative Direction: Arnaldo Bastos\nStrategy: Thomas Omarsson\nBusiness Account: Vinicius Abreu\nDesign: Amanda Oliveira, Pedro Faria, Lucas Taue, Camila Izumi, Giulia Paladino, Victor Silva\nDigital Design: Luana Baiocco, Otávio Queiroga, Rodrigo Alarcon\nCopywriting: Luisa Borges, Mayara Marques\nMotion: Francisco Fernandes, Cesar Quirino, Rebeca Prado\nIllustrations: Estúdio Barca\nImage Generation: Pupila Brand Studio\nSound Branding: Gomus",
       "midia": [
         {
-          "url": "",
+          "url": "https://player.vimeo.com/video/1103588271",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/965de6230845019.687e78d9b5b43.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200714",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/a0e746230845019.687e8cafc9111.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1104626555",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/7bfce1230845019.687e8cafc4672.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200803",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200834",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c0cac3230845019.687e8cafc8bba.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200857",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200893",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103200917",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1104625935",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103201017",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103201044",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/fcf21d230845019.6881204d1aeca.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103201061",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/349712230845019.687e8cafc4c81.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1104624349",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/723f22230845019.6881204d1c409.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1104624341",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1105118134",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/bf3d6a230845019.6881204d1b592.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b44428230845019.6881204d1cae5.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/49dcb8230845019.6881204d1bea3.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1104624366",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/1a8639230845019.687e8cafc529b.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9bb496230845019.687e99d5ad77d.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/685513230845019.6945c3e46ecae.jpg",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1103231276",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
