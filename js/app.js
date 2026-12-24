@@ -77,13 +77,12 @@ function sync(film) {
     tell(film, on ? 'playVideo' : 'pauseVideo');
     if (!on) tell(film, 'seekTo', [0, true]);
   } else {
-    if (on) setTimeout(() => film.dataset.on === '1' && film.classList.add('live'), 3000); // the still never stays
     // Reads data-on again after each wait, in case the video moved on or off screen meanwhile.
     vimeo(film).then(async player => {
       if (film.dataset.on === '1') return player.play();
       await player.pause();
       await player.setCurrentTime(0);
-    }).catch(() => {});
+    }).catch(() => { if (!window.Vimeo) film.classList.add('live'); }); // no library to tell when it starts
   }
 }
 function restart(film) {
@@ -137,7 +136,7 @@ function control(box) {
     const action = e.target.closest('[data-do]')?.dataset.do;
     if (action === 'toggle') {
       playing ? box.pause() : start();
-      setTimeout(() => el.classList.add('live'), 1500);
+      api().catch(() => el.classList.add('live'));
     }
     if (action === 'mute') setMuted(!muted);
   });
@@ -296,8 +295,6 @@ function hydrate() {
     if (!isIntersecting) return;
     ahead.unobserve(f);
     f.src = f.dataset.auto;
-    // The still never stays longer than this, even if the player doesn't report that it started.
-    f.addEventListener('load', () => setTimeout(() => f.dataset.on === '1' && f.classList.add('live'), 3000), { once: true });
     sync(f);
   }), { rootMargin: '700px 0px' });
   app.querySelectorAll('iframe[data-auto]').forEach(f => { f.dataset.on ??= ''; if (!f.src) ahead.observe(f); films.observe(f); });
