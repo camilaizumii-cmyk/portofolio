@@ -237,7 +237,7 @@
       "titulo": "Gupy",
       "slug": "gupy",
       "visivel": true,
-      "capa": "https://player.vimeo.com/video/1104624327",
+      "capa": "https://player.vimeo.com/video/1103200893",
       "capa_case": "https://player.vimeo.com/video/1104624327",
       "cor": "#1d33f2",
       "cliente": "FutureBrand SP",
@@ -264,43 +264,13 @@
           "descricao": ""
         },
         {
-          "url": "https://player.vimeo.com/video/1103200714",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1104626555",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
         },
         {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/7bfce1230845019.687e8cafc4672.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1103200803",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://player.vimeo.com/video/1103200834",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c0cac3230845019.687e8cafc8bba.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1103200857",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -343,30 +313,6 @@
         },
         {
           "url": "https://player.vimeo.com/video/1104624349",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/723f22230845019.6881204d1c409.jpg",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1104624341",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://player.vimeo.com/video/1105118134",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/bf3d6a230845019.6881204d1b592.jpg",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
