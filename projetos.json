@@ -19,12 +19,6 @@
       "equipe": "Initiative: Rotas Amazônicas Integradas (RAI), Embratur\nCreative Direction: FutureBrand São Paulo\nStrategy: FutureBrand São Paulo, RAI Rotas Amazônicas Integradas, Embratur\nDesign / Illustration: Cristo, Winny Tapajós, Malu Menezes, Beatriz Belo, Rogério Pedro\nTypeface: Igaratipo | FutureBrand, Aberta | Odir Abreu and Naipe Foundry\nUX/UI: FutureBrand São Paulo\nCopywriting: FutureBrand São Paulo\nMotion: FutureBrand São Paulo\nVideo Production: Marahu\nPhotography: Ori Junior, Bob Menezes, Charles Betito, Filipe Sizilio, Higor Prestes, Embratur Collection\nSoundtrack: Léo Chermont\nResearch: ASSOBIO",
       "midia": [
         {
-          "url": "https://player.vimeo.com/video/1190210278",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
           "url": "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/45124b248412111.69fe535d24726.png",
           "largura": "inteira",
           "proporcao": "16:9",
@@ -313,15 +307,15 @@
       "equipe": "Strategic Direction – Brand, Culture, ESG, and Business: Felipe Luz, Isabel Sobral, Karen Fontana, Rodrigo Valdevite\nStrategy – Brand, Culture, ESG, and Business: Camila Costa, Gabriel Daher, Marina Bruzadin, Mariana Batista, Olivia Moraes, Raquel Botacci, Sofia Barbará, Tatiana Garcia\nBusiness Account: Beatriz Serra, Marina Ribeiro, Vinicius Abreu\nResearch, Data & Insights: Estela Brunhara, Gabriel Azevedo, Isabel Mossato, Jamille Machado, Leonardo Fioretti, Sofia Azevedo\nDesign: Alexandre Ruzzuti, Amanda Emilia, Amanda Oliveira, Camila Izumi, Giulia Paladino, Giulia Ferreira, Giovanna Moretti, Gustavo Pavani, Victor Silva\nType Design (Logotype): Estúdio Fabio Haag\n3D: Vitor Oliani\nDigital UX: Isabela Leandro, Rodrigo Alarcon\nCopywriting: Andressa Trindade, Fernanda Damas, Gabriel Cipriani, Thayná Alves, Elianai Oliveira\nMotion: Francisco Fernandes, César Quirino, Higor Santos, Rebeca Prado, Douglas Khozam\nProduction: Everton Silva\nCustomer Experience (CX): Felipe Montagnoli, Fernanda Lins, Monica Kato",
       "midia": [
         {
-          "url": "assets/uploads/basa-logo.webp",
+          "url": "https://player.vimeo.com/video/1099743001",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
         },
         {
-          "url": "assets/uploads/basa-telao-arvore.webp",
+          "url": "assets/uploads/basa-logo.webp",
           "largura": "inteira",
-          "proporcao": "3:2",
+          "proporcao": "16:9",
           "descricao": ""
         },
         {
@@ -331,7 +325,49 @@
           "descricao": ""
         },
         {
-          "url": "assets/uploads/basa-dash.webp",
+          "url": "https://player.vimeo.com/video/1099989724",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099771104",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1100006473",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-5.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099802961",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/2a185f229903591.68711539ec246.png",
+          "largura": "inteira",
+          "proporcao": "3840:2376",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099799384",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099784424",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
@@ -349,19 +385,79 @@
           "descricao": ""
         },
         {
-          "url": "https://player.vimeo.com/video/1099784424",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "descricao": ""
-        },
-        {
-          "url": "assets/uploads/basa-5.webp",
+          "url": "assets/uploads/basa-telao-arvore.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "descricao": ""
         },
         {
+          "url": "https://player.vimeo.com/video/1099803795",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1100418645",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1099983665",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
           "url": "https://player.vimeo.com/video/1099814384",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/2d1141229903591.686da2d86639d.png",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "assets/uploads/basa-dash.webp",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d1b268229903591.686eee2764f8f.jpg",
+          "largura": "metade",
+          "proporcao": "1400:2498",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/edfe1e229903591.686eee28babf6.jpg",
+          "largura": "metade",
+          "proporcao": "1400:2498",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1102638649",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/71ec75229903591.686eee28ba22e.png",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "descricao": ""
+        },
+        {
+          "url": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/8df11e229903591.686da0a65c82f.png",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "descricao": ""
+        },
+        {
+          "url": "https://player.vimeo.com/video/1100418630",
           "largura": "inteira",
           "proporcao": "16:9",
           "descricao": ""
